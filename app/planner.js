@@ -95,8 +95,9 @@ function replacementRequest(question,context){
 
 async function requestChat(messages,context,advice,endpoint='/api/chat',purpose){
  const history=messages.slice(-8).map(m=>({role:m.role,content:m.content.slice(0,3000)}));
+ const trip_dates=endpoint==='/api/chat'&&context.dates?.start&&context.dates?.end ? context.dates : undefined;
  const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},
-   body:JSON.stringify({messages:history,city:context.city,advice,purpose}),signal:AbortSignal.timeout(105000)});
+   body:JSON.stringify({messages:history,city:context.city,advice,purpose,trip_dates}),signal:AbortSignal.timeout(105000)});
  if(!response.ok)throw new Error('Ассистент недоступен');
  return response.json();
 }
@@ -116,7 +117,7 @@ async function tripAdvice(messages,context){
    preferences?'Предпочтения поездки: '+preferences:'',
    'Места из каталога: '+(destination?.places.map(p=>p[0]).join(', ')??'')].filter(Boolean).join('\n');
  const data=await requestChat(messages,context,advice);
- return {reply:data.reply,reference:true,city:null,action:null};
+ return {reply:data.reply,places:data.places,reference:true,city:null,action:null};
 }
 
 function barcelonaTicketQuestion(text){
@@ -143,7 +144,7 @@ async function getReply(messages,context){
  if(isEventRequest(messages)){
   const searchContext=context.plan?.length?context:{...context,city:''};
   const data=await requestChat(messages,searchContext);
-  return {reply:data.reply,sources:data.sources,reference:true,city:null,action:null};
+  return {reply:data.reply,sources:data.sources,places:data.places,reference:true,city:null,action:null};
  }
  const ticketPlaces=barcelonaTicketQuestion(q);
  if(ticketPlaces.length){
@@ -180,7 +181,7 @@ async function getReply(messages,context){
    const searchContext=venues&&!context.plan?.length?{...context,city:''}:context;
    const data=await requestChat(messages,searchContext);
    const reply=outsideRoute && data.status==="answered" ? "По путеводителю для этого направления можно рассмотреть следующие места.\n"+data.reply : data.reply;
-   return {reply,sources:data.sources,reference:true,city:null,action:null};
+   return {reply,sources:data.sources,places:data.places,reference:true,city:null,action:null};
  }
  const result={reply:'',action:null,city:null};
  if(/инстаграм|instagram/.test(q)){if(city||context.plan?.length){result.city=city||context.city;result.action='instagram';}else result.reply='Для какого города ищем инстаграмные места? Напишите направление — подберём уголки для вашей ленты.';}

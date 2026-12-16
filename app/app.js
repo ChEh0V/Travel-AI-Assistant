@@ -21,7 +21,7 @@ function confirmDelete(){
 }
 function isValidThread(value){return value&&DESTINATIONS[value.city]&&[1,2,3].includes(value.days)&&['slow','balanced','active'].includes(value.pace)&&Array.isArray(value.interests)&&Array.isArray(value.messages)&&value.messages.every(m=>m&&['user','assistant'].includes(m.role)&&typeof m.content==='string')&&Array.isArray(value.plan)&&(!value.plan.length||value.plan.length===value.days)&&value.plan.every(day=>Array.isArray(day)&&day.every(p=>p&&typeof p.id==='string'&&typeof p.name==='string'));}
 try{const stored=JSON.parse(localStorage.getItem(ARCHIVE));if(Array.isArray(stored))threads=stored.filter(isValidThread).slice(0,12);}catch{}
-let state=freshState(),busy=false,toastTimer;
+let state=freshState(),busy=false,toastTimer,readingChat=false;
 try{const saved=JSON.parse(localStorage.getItem(STORAGE));if(saved&&DESTINATIONS[saved.city]&&[1,2,3].includes(saved.days)&&Array.isArray(saved.messages)&&saved.messages.every(m=>m&&['user','assistant'].includes(m.role)&&typeof m.content==='string')&&Array.isArray(saved.interests)&&Array.isArray(saved.plan)&&saved.plan.every(day=>Array.isArray(day)&&day.every(p=>p&&typeof p.name==='string'&&typeof p.id==='string'))&&(!saved.plan.length||saved.plan.length===saved.days)){state={...freshState(),...saved};state.day=Number.isInteger(state.day)&&state.day>=0&&state.day<state.days?state.day:0;}}catch{}
 function toast(text){$('toast').textContent=text;$('toast').classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('visible'),2500);}
 function archiveCurrent(){ensureCompanionState();if(!state.messages.length&&!state.budget?.items?.length&&!state.budget?.limit&&!state.wishlist.length&&!state.packing.custom.length&&!state.packing.start)return;state.updated=Date.now();threads=TravelTools.upsertThreads(threads,state);}
@@ -196,11 +196,13 @@ function instagramReply(city){
 }
 function renderBudget(){state.budget=Budget.normalize(state.budget);renderPreferences();}
 function openTrip(id,page='chat'){
- if(busy)return;
+ if(busy&&!readingChat)return;
+ if(id===state.id){location.hash=page;navigate();return;}
  cancelForecast();
  const selected=threads.find(t=>t.id===id);if(!selected)return;
  const restored=JSON.parse(JSON.stringify(selected));archiveCurrent();state=restored;ensureCompanionState();
  state.day=Number.isInteger(state.day)&&state.day>=0&&state.day<state.days?state.day:0;
+ if(readingChat){readingChat=false;setBusy(false);}
  renderChat();renderRoute();save();location.hash=page;navigate();
 }
 function renderTrips(){
@@ -216,9 +218,9 @@ function renderTrips(){
   const title=document.createElement('h2');title.textContent=trip.plan.length?DESTINATIONS[trip.city].name:'Новая поездка';
   const meta=document.createElement('p');meta.className='trip-card-meta';meta.textContent=trip.plan.length?DESTINATIONS[trip.city].country+' · '+trip.days+' дн. · '+trip.plan.flat().length+' мест':'Обсуждение с ассистентом';
   const preview=document.createElement('p');preview.className='trip-card-preview';preview.textContent=trip.messages.find(m=>m.role==='user')?.content||'Поездка';
-  const actions=document.createElement('div');actions.className='trip-card-actions';const chat=document.createElement('button');chat.textContent='Открыть чат ↗';chat.disabled=busy;chat.onclick=()=>openTrip(trip.id,'chat');actions.append(chat);
-  if(trip.plan.length){const route=document.createElement('button');route.textContent='Маршрут';route.disabled=busy;route.onclick=()=>openTrip(trip.id,'route');actions.append(route);}
-  const pack=document.createElement('button');pack.textContent='Сборы';pack.disabled=busy;pack.onclick=()=>openTrip(trip.id,'packing');actions.append(pack);const remove=document.createElement('button');remove.className='delete-trip-button';remove.textContent='Удалить поездку';remove.disabled=busy;remove.onclick=()=>requestDelete('trip',trip.id);card.append(top,title,meta,preview,actions,remove);grid.append(card);
+  const actions=document.createElement('div');actions.className='trip-card-actions';const chat=document.createElement('button');chat.textContent='Открыть чат ↗';chat.disabled=busy&&!readingChat;chat.onclick=()=>openTrip(trip.id,'chat');actions.append(chat);
+  if(trip.plan.length){const route=document.createElement('button');route.textContent='Маршрут';route.disabled=busy&&!readingChat;route.onclick=()=>openTrip(trip.id,'route');actions.append(route);}
+  const pack=document.createElement('button');pack.textContent='Сборы';pack.disabled=busy&&!readingChat;pack.onclick=()=>openTrip(trip.id,'packing');actions.append(pack);const remove=document.createElement('button');remove.className='delete-trip-button';remove.textContent='Удалить поездку';remove.disabled=busy;remove.onclick=()=>requestDelete('trip',trip.id);card.append(top,title,meta,preview,actions,remove);grid.append(card);
  });
 }
 function renderHistory(){
@@ -226,7 +228,7 @@ function renderHistory(){
  $('active-trip').hidden=!state.plan.length;$('active-trip').textContent=state.plan.length?DESTINATIONS[state.city].name+' · '+state.days+' дн.':'';
  if(!threads.length){const empty=document.createElement('p');empty.className='history-empty';empty.textContent='Начните новую поездку в чате. Она сохранится здесь вместе с перепиской и маршрутом.';list.append(empty);return;}
  threads.forEach(thread=>{
-  const b=document.createElement('button');b.className='thread'+(thread.id===state.id?' active':'');b.disabled=busy;
+  const b=document.createElement('button');b.className='thread'+(thread.id===state.id?' active':'');b.disabled=busy&&!readingChat;
   const title=document.createElement('strong');title.textContent=thread.plan.length?DESTINATIONS[thread.city].name:(thread.messages.find(m=>m.role==='user')?.content||'Новая поездка').slice(0,55);
   const detail=document.createElement('small');detail.className='trip-detail';detail.textContent=thread.plan.length?DESTINATIONS[thread.city].country+' · '+thread.days+' дн.':'План ещё не составлен';
   const preview=document.createElement('span');preview.className='trip-preview';preview.textContent=(thread.messages.find(m=>m.role==='user')?.content||'Обсуждение поездки').slice(0,90);
@@ -291,6 +293,7 @@ function messageElement(m){
    }
    content.append(row);
   }
+  if(Array.isArray(m.places))content.append(...renderPlaceCards(m.places));
   if(!m.content.includes('Готовлю ответ')){const actions=document.createElement('div');actions.className='reply-actions';const copy=document.createElement('button');copy.type='button';copy.className='copy-reply';copy.title='Копировать ответ';copy.setAttribute('aria-label',copy.title);copy.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-copy"></use></svg>';copy.onclick=async()=>{try{await navigator.clipboard.writeText(m.content);toast('Ответ скопирован');}catch{toast('Выделите текст ответа, чтобы скопировать');}};actions.append(copy);if(/^День \d+(?: · .+)?$/m.test(m.content)){const route=document.createElement('a');route.href='#route';route.className='reply-route-link';route.textContent='Текущий маршрут ↗';actions.append(route);}if(m.kind==='packing'){const packing=document.createElement('a');packing.href='#packing';packing.textContent='Открыть чек-лист ↗';actions.append(packing);}if(m.kind==='destinations'&&m.criteria)content.append(destinationCards(m.criteria));el.append(label,content,actions);return el;}
  }
  el.append(label,content);return el;
@@ -375,33 +378,37 @@ $('route-start').onchange=event=>{
  save();
 };
 function setBusy(value){busy=value;$('send').disabled=value;$('new-trip').disabled=value;$('trips-new').disabled=value;document.querySelectorAll('[data-prompt]').forEach(b=>b.disabled=value);renderRoute();renderHistory();renderTrips();renderBudget();renderCompanion();}
-async function ask(text,{settings=false,command=false}={}){text=text.trim();if(!text||busy)return;state.messages.push({role:'user',content:text});if(!settings)$('input').value='';renderChat();setBusy(true);const typing=messageElement({role:'assistant',content:'Готовлю ответ…'});typing.classList.add('typing');$('chat').append(typing);$('chat').scrollTop=$('chat').scrollHeight;try{
+async function ask(text,{settings=false,command=false}={}){text=text.trim();if(!text||busy)return;const trip=state;readingChat=!settings&&!command;state.messages.push({role:'user',content:text});if(!settings)$('input').value='';renderChat();setBusy(true);const typing=messageElement({role:'assistant',content:'Готовлю ответ…'});typing.classList.add('typing');$('chat').append(typing);$('chat').scrollTop=$('chat').scrollHeight;try{
  if(!settings&&!command){
   const context={...state,city:state.plan.length?state.city:''};
   const turn=await requestChat(state.messages,context,undefined,'/api/intent');
+  if(state!==trip)return;
   if(turn.intent==='transport'){
    const answer=await requestChat([{role:'user',content:turn.query}],context,undefined,'/api/chat','transport');
-   state.messages.push({role:'assistant',content:answer.reply,sources:answer.sources});
+   if(state!==trip)return;
+   state.messages.push({role:'assistant',content:answer.reply,sources:answer.sources,places:answer.places});
    return;
   }
   const pending=state.messages.at(-2)?.climateRequest;
   const preference=Companion.climatePreference(text)||Companion.climatePreference(turn.query);
   const selecting=turn.intent==='destinations'||/(?:хочу|куда|подбери|ищу|поехать|лететь)/i.test(text)&&preference;
   const continuing=pending&&Companion.travelMonth(text)&&text.trim().split(/\s+/).length<=4;
-  if(selecting||continuing){
+  if(selecting||continuing){readingChat=false;
    const query=continuing?pending.query+' '+text:text+' '+turn.query;
    if(await handleDestinationRequest(query,'destinations',continuing?pending.origin:turn.city,preference||(continuing?pending.preference:null)))return;
   }
-  if(turn.intent==='packing'&&await handleDestinationRequest(text,'packing',turn.city))return;
+  if(turn.intent==='packing'){readingChat=false;if(await handleDestinationRequest(text,'packing',turn.city))return;}
   if(turn.intent!=='plan'){
-   const standalone=[...state.messages.slice(0,-1),{role:'user',content:turn.query}];
+   const standalone=[...state.messages.slice(0,-1),{role:'user',content:text}];
    const answer=turn.intent==='weather'||barcelonaTicketQuestion(turn.query).length
     ?await getReply(standalone,context)
     :await requestChat(standalone,context);
-   state.messages.push({role:'assistant',content:answer.reply,sources:answer.sources,ticketLookup:answer.ticketLookup,city:answer.city||state.city});
+   if(state!==trip)return;
+   state.messages.push({role:'assistant',content:answer.reply,sources:answer.sources,places:answer.places,ticketLookup:answer.ticketLookup,city:answer.city||state.city});
    return;
   }
  }
+ readingChat=false;
  const sharedDates=(isEventRequest(state.messages)||barcelonaTicketQuestion(text).length)?null:Companion.extractDates(text,state.days);if(sharedDates)applyTripDates(sharedDates.start,sharedDates.end);if(!settings&&(await handleWishlistPlan(text)))return;
 if(!settings&&/^добавь (?:несколько )?мест[а]? с билетами[.!?]?$/i.test(text)){
  if(requiresVerifiedTickets(state)&&state.plan.length){
@@ -437,7 +444,7 @@ if(!settings)state.preferences=TravelTools.infer(text,state.preferences);const r
  else reply='В дне '+(day+1)+' заменил «'+old.name+'» на «'+state.plan[day][index].name+'».';
  state.messages.push({role:'assistant',content:reply,city:state.city});
  return;
-}if(response.reference){if(sharedDates)await verifyDatedPlan();state.messages.push({role:'assistant',content:response.reply,sources:response.sources,city:response.city??state.city,ticketLookup:response.ticketLookup});return;}const previous=response.city&&response.city!==state.city?[]:state.plan;if(response.city&&response.city!==state.city){cancelForecast();state.packing.weather=null;state.city=response.city;}const days=text.match(/(?:на|за)\s*([1-3]|один|одну|два|двое|три)\s*(?:дн|ден|сут)/i);if(days)changeTripLength(({один:1,одну:1,два:2,двое:2,три:3}[days[1].toLowerCase()]||Number(days[1])));if(response.action==='free'&&!state.interests.includes('free'))state.interests.push('free');if(response.action==='slow')state.pace='slow';if(response.action==='walks'){state.interests=['walks','architecture'];state.avoidMuseums=true;}if(response.action==='instagram')response.reply=instagramReply(state.city);const routeAction=(response.action&&response.action!=='instagram')||days;if(routeAction){rebuild(previous);await verifyDatedPlan();response.reply=DESTINATIONS[state.city].name+' · '+state.days+' дн.\n\n'+planText()+'\n\n'+planTimingNote()+'\n\nОстановки можно перетаскивать в маршруте. Если хотите заменить место, просто назовите его в чате.';}state.messages.push(routeAction?tripPlanMessage(response.reply):{role:'assistant',content:response.reply,city:state.city});}catch{state.messages.push({role:'assistant',content:'Не удалось получить ответ. Попробуйте ещё раз.'});}finally{setBusy(false);renderChat();save();if(!location.hash||location.hash==='#chat')$('input').focus();}}
+}if(response.reference){if(sharedDates)await verifyDatedPlan();state.messages.push({role:'assistant',content:response.reply,sources:response.sources,places:response.places,city:response.city??state.city,ticketLookup:response.ticketLookup});return;}const previous=response.city&&response.city!==state.city?[]:state.plan;if(response.city&&response.city!==state.city){cancelForecast();state.packing.weather=null;state.city=response.city;}const days=text.match(/(?:на|за)\s*([1-3]|один|одну|два|двое|три)\s*(?:дн|ден|сут)/i);if(days)changeTripLength(({один:1,одну:1,два:2,двое:2,три:3}[days[1].toLowerCase()]||Number(days[1])));if(response.action==='free'&&!state.interests.includes('free'))state.interests.push('free');if(response.action==='slow')state.pace='slow';if(response.action==='walks'){state.interests=['walks','architecture'];state.avoidMuseums=true;}if(response.action==='instagram')response.reply=instagramReply(state.city);const routeAction=(response.action&&response.action!=='instagram')||days;if(routeAction){rebuild(previous);await verifyDatedPlan();response.reply=DESTINATIONS[state.city].name+' · '+state.days+' дн.\n\n'+planText()+'\n\n'+planTimingNote()+'\n\nОстановки можно перетаскивать в маршруте. Если хотите заменить место, просто назовите его в чате.';}state.messages.push(routeAction?tripPlanMessage(response.reply):{role:'assistant',content:response.reply,city:state.city});}catch{if(state===trip)state.messages.push({role:'assistant',content:'Не удалось получить ответ. Попробуйте ещё раз.'});}finally{if(state===trip){readingChat=false;setBusy(false);renderChat();save();if(!location.hash||location.hash==='#chat')$('input').focus();}}}
 $('chat-form').onsubmit=e=>{e.preventDefault();ask($('input').value);};$('input').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();ask($('input').value);}};
 document.querySelectorAll('[data-prompt]').forEach(b=>b.onclick=()=>ask(b.dataset.prompt,{command:true}));
 function openReplacement(day,index){

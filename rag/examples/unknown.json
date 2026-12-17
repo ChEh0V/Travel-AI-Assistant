@@ -1,11 +1,17 @@
 {
   "status": "answered",
   "mode": "extractive",
-  "reply": "Штадтпарк — Stadtpark, Vienna. Расписание на эту дату не подтверждено. [geo-vienna-2]",
+  "reply": "Штадтпарк — Городской парк с памятником Иоганну Штраусу. Точные часы доступа на территорию на эту дату не подтверждены. [site-vienna-2]",
   "hits": [
-    "geo-vienna-2"
+    "site-vienna-2"
   ],
   "sources": [
+    {
+      "id": "site-vienna-2",
+      "title": "Штадтпарк",
+      "url": "https://www.wien.info/de/lebenswertes-wien/parks-gruenflaechen/stadtpark-955832",
+      "checked_at": null
+    },
     {
       "id": "geo-vienna-2",
       "title": "Штадтпарк",
@@ -19,7 +25,7 @@
       "city": "vienna",
       "kind": "attraction",
       "name": "Штадтпарк",
-      "summary": "Stadtpark, Vienna. Расписание на эту дату не подтверждено.",
+      "summary": "Городской парк с памятником Иоганну Штраусу. Точные часы доступа на территорию на эту дату не подтверждены.",
       "address": null,
       "lat": 48.20472,
       "lon": 16.38056,
@@ -32,6 +38,12 @@
         "source_url": null
       },
       "sources": [
+        {
+          "id": "site-vienna-2",
+          "title": "Штадтпарк",
+          "url": "https://www.wien.info/de/lebenswertes-wien/parks-gruenflaechen/stadtpark-955832",
+          "checked_at": null
+        },
         {
           "id": "geo-vienna-2",
           "title": "Штадтпарк",

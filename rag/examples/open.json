@@ -3,7 +3,11 @@
   "mode": "extractive",
   "reply": "Бельведер — Верхний Бельведер. Часы работы 09:00–18:00. Вход по временному слоту. [hours-vienna-3]",
   "hits": [
-    "hours-vienna-3"
+    "hours-vienna-3",
+    "hours-vienna-1",
+    "hours-vienna-6",
+    "hours-vienna-7",
+    "hours-vienna-4"
   ],
   "sources": [
     {

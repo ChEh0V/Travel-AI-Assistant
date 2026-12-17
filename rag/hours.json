@@ -74,10 +74,10 @@
     "until": "2027-02-28",
     "last_entry": 60,
     "entry": "Для Колизея обязательно бронирование времени.",
-    "url": "https://colosseo.it/orari-e-biglietti/",
-    "checked_at": "2026-12-17T05:34:59.096230+00:00",
+    "url": "https://www.turismoroma.it/it/luoghi/lanfiteatro-flavio-colosseo",
+    "checked_at": "2026-12-17T05:56:01.262048+00:00",
     "since": "2026-12-17",
-    "digest": null
+    "digest": "b2a401930b24addc9c49d3b52b074195351fa43bcb9197c969e136c3075f2575"
   },
   "barcelona-0": {
     "week": [
@@ -158,10 +158,10 @@
     "until": "2027-02-28",
     "last_entry": 60,
     "entry": "Посещение по билету археологического парка.",
-    "url": "https://colosseo.it/orari-e-biglietti/",
-    "checked_at": "2026-12-17T05:34:59.096230+00:00",
+    "url": "https://www.turismoroma.it/it/luoghi/foro-romano-e-palatino",
+    "checked_at": "2026-12-17T05:56:02.107240+00:00",
     "since": "2026-12-17",
-    "digest": null
+    "digest": "3c87cfb1be55913256b0468966f0130709d7d0c343a0097e4cf678db10af77f5"
   },
   "rome-7": {
     "week": [
@@ -229,8 +229,8 @@
     },
     "since": "2026-12-17",
     "until": "2026-12-31",
-    "digest": null,
-    "checked_at": "2026-12-17T05:38:36.887226+00:00",
+    "digest": "f0e0c8f6af0f74d929d07b4e1bf3b92d7f776c7c0b4b13211d5337109abdeaaa",
+    "checked_at": "2026-12-17T05:55:13.203787+00:00",
     "url": "https://museupicassobcn.cat/en/plan-your-visit/buy-tickets-and-opening-hours"
   },
   "paris-4": {
@@ -250,9 +250,9 @@
     },
     "since": "2026-12-17",
     "until": "2026-12-31",
-    "digest": null,
-    "checked_at": "2026-12-17T05:38:36.887226+00:00",
-    "url": "https://www.musee-orsay.fr/en/visit",
+    "digest": "7284faad85c1958a9acfdfa63784a00757f4f95ffc7a9aaf0623a0af17b87c5f",
+    "checked_at": "2026-12-17T05:56:02.094717+00:00",
+    "url": "https://ticket.parisjetaime.com/musees-c1/musee-dorsay-8",
     "last_entry": 60,
     "last_by_date": {
       "2026-12-17": 45
@@ -324,8 +324,8 @@
     "url": "https://jardin.senat.fr/infos-pratiques/horaires-douverture.html",
     "since": "2026-12-17",
     "until": "2026-12-31",
-    "checked_at": "2026-12-17T05:45:59.828656+00:00",
-    "digest": null,
+    "checked_at": "2026-12-17T05:55:23.243575+00:00",
+    "digest": "ec6741e80ac94ba2ed8025bc161b228b8ed75709647c65fe0a26fa1b94066a6d",
     "exceptions": {},
     "week": [
       "08:15–16:30",
@@ -341,8 +341,8 @@
     "url": "https://www.visitlisboa.com/en/places/national-tile-museum",
     "since": "2026-12-17",
     "until": "2026-12-17",
-    "checked_at": "2026-12-17T05:45:14.163505+00:00",
-    "digest": "838de71aae5dff458f7903fba6996983120eb25a1a7eed9c996fd6b448039359",
+    "checked_at": "2026-12-17T05:56:01.438701+00:00",
+    "digest": "37e5676b0a60e6bc4c25b270fdd7237d3e8d83cf8941f0752cb5024f85e485d8",
     "exceptions": {
       "2026-12-17": "closed"
     },
@@ -354,6 +354,186 @@
       null,
       null,
       null
+    ],
+    "section": [
+      "Ticket Line Search Search My Profile EN PT ES FR DE IT",
+      "Reviews"
+    ]
+  },
+  "rome-5": {
+    "week": [
+      "sunrise–sunset",
+      "sunrise–sunset",
+      "sunrise–sunset",
+      "sunrise–sunset",
+      "sunrise–sunset",
+      "sunrise–sunset",
+      "sunrise–sunset"
+    ],
+    "since": "2026-12-17",
+    "until": "2026-12-31",
+    "exceptions": {},
+    "entry": "Вход в парк свободный. Галерея Боргезе принимает по отдельному билету.",
+    "url": "https://www.comune.roma.it/web/it/scheda-servizi.page?contentId=INF75656",
+    "checked_at": "2026-12-17T05:54:47.365453+00:00",
+    "digest": "55d932ace3fc91e25fffd37dc82c9703714bfae20e5057926bc73bd8331657b9"
+  },
+  "barcelona-4": {
+    "week": [
+      "07:30–14:30",
+      "07:30–20:30",
+      "07:30–14:30",
+      "07:30–20:30",
+      "07:30–20:30",
+      "07:30–14:30",
+      null
+    ],
+    "since": "2026-12-17",
+    "until": "2026-12-31",
+    "exceptions": {
+      "2026-12-21": "07:30–15:30",
+      "2026-12-23": "07:30–20:30",
+      "2026-12-24": "07:30–15:00",
+      "2026-12-25": null,
+      "2026-12-26": null,
+      "2026-12-28": "07:30–15:30",
+      "2026-12-30": "07:30–20:30",
+      "2026-12-31": "07:30–18:00"
+    },
+    "url": "https://guia.barcelona.cat/detall/mercat-de-santa-caterina_92086009448.html",
+    "checked_at": "2026-12-17T05:54:46.872429+00:00",
+    "digest": "9119a4a7e302890b6dc6554103f7e627c28b84e81556f416b9183092eb0175df"
+  },
+  "barcelona-8": {
+    "week": [
+      "07:00–sunset",
+      "07:00–sunset",
+      "07:00–sunset",
+      "07:00–sunset",
+      "07:00–sunset",
+      "07:00–sunset",
+      "07:00–sunset"
+    ],
+    "since": "2026-12-17",
+    "until": "2026-12-31",
+    "exceptions": {},
+    "url": "https://guia.barcelona.cat/detall/parc-de-la-ciutadella_92086011921.html",
+    "checked_at": "2026-12-17T05:54:48.991724+00:00",
+    "digest": "ec73c415998e56dd363f6a5ab0312a576c313814d0b77d7c229ad6ba2c0b8054"
+  },
+  "barcelona-7": {
+    "week": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "since": "2026-12-17",
+    "until": "2026-12-31",
+    "exceptions": {},
+    "window": "Туристические слоты с 09:30 до 17:30. Время закрытия уточните у парка.",
+    "url": "https://parkguell.barcelona/en/planning-your-visit/prices-and-times",
+    "checked_at": "2026-12-17T05:55:02.697685+00:00",
+    "digest": "76a86229d3a79fba11030a9b3fb4cc9ff30b74a4d4c2cd3a9f39bcd54a548d27"
+  },
+  "vienna-1": {
+    "week": [
+      "10:00–18:00",
+      "10:00–18:00",
+      "10:00–18:00",
+      "10:00–21:00",
+      "10:00–18:00",
+      "10:00–18:00",
+      "10:00–18:00"
+    ],
+    "since": "2026-12-17",
+    "until": "2026-12-31",
+    "exceptions": {
+      "2026-12-24": null,
+      "2026-12-25": null,
+      "2026-12-26": null,
+      "2026-12-31": null
+    },
+    "url": "https://www.wien.info/en/art-culture/museums-exhibitions/top-museums/kunsthistorisches-museum-350470",
+    "checked_at": "2026-12-17T05:54:46.128189+00:00",
+    "digest": "51716020151a761fd8acbf29e6774f0bfcf154d64e655c5482675ffcce5b62d5"
+  },
+  "vienna-4": {
+    "week": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "since": "2026-12-17",
+    "until": "2026-12-31",
+    "exceptions": {},
+    "window": "По будням со вторника по пятницу все точки должны работать с 15:00 до 18:00. В праздники график другой.",
+    "url": "https://www.wien.gv.at/freizeit/naschmarkt",
+    "checked_at": "2026-12-17T05:54:50.365091+00:00",
+    "digest": "7c474c5bcaa6e1cbe3487d38ae0c258f18b8aa6619d725797474bc40ba8a0774"
+  },
+  "vienna-6": {
+    "week": [
+      "07:00–17:30",
+      "07:00–17:30",
+      "07:00–17:30",
+      "07:00–17:30",
+      "07:00–17:30",
+      "07:00–17:30",
+      "07:00–17:30"
+    ],
+    "since": "2026-12-17",
+    "until": "2027-03-31",
+    "exceptions": {},
+    "entry": "При снегопаде открытие может сдвинуться до 08:00.",
+    "url": "https://www.bundesgaerten.at/hofburggaerten/oeffnungszeiten0.html",
+    "checked_at": "2026-12-17T05:54:42.815193+00:00",
+    "digest": "e1b1e73483378d7e5ce0613c6bebd73c59db61d59cf9615eedf8abc35ad00bf2"
+  },
+  "vienna-7": {
+    "week": [
+      "00:00–24:00",
+      "00:00–24:00",
+      "00:00–24:00",
+      "00:00–24:00",
+      "00:00–24:00",
+      "00:00–24:00",
+      "00:00–24:00"
+    ],
+    "since": "2026-12-17",
+    "until": "2026-12-31",
+    "exceptions": {},
+    "entry": "Часы отдельных музеев отличаются.",
+    "url": "https://www.mqw.at/en/visit/opening-hours/",
+    "checked_at": "2026-12-17T05:54:43.028835+00:00",
+    "digest": "a0a9f7bc051d7a08715954cb7b05b82d6d123254cdf2fd4b40ac99030980703f"
+  },
+  "lisbon-5": {
+    "week": [
+      "07:00–24:00",
+      "07:00–24:00",
+      "07:00–24:00",
+      "07:00–24:00",
+      "07:00–24:00",
+      "07:00–24:00",
+      "07:00–24:00"
+    ],
+    "since": "2026-12-17",
+    "until": "2026-12-31",
+    "exceptions": {},
+    "url": "https://www.visitlisboa.com/en/lisbon-stories/14-ruta-de-la-acera-portuguesa/pois",
+    "checked_at": "2026-12-17T05:56:01.892880+00:00",
+    "digest": "15c227c33a5ca840027663066faefcf605af5d63a4eb618975ac37e4fd2736cb",
+    "section": [
+      "Point of interest Jardim da Estrela",
+      "Point of interest Praça do Império"
     ]
   }
 }

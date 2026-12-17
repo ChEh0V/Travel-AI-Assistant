@@ -10,6 +10,7 @@ from freshness import RULES, visit
 from search import CUISINE_STEMS, tokens
 
 STOPS = json.loads(Path(__file__).with_name("stops.json").read_bytes())
+BY_ID = {stop["id"]: stop for stop in STOPS}
 CITIES = {"vienna": "Vienna", "paris": "Paris", "rome": "Rome",
           "barcelona": "Madrid", "prague": "Prague", "lisbon": "Lisbon"}
 WEEK = ("понедельник", "вторник", "сред", "четверг", "пятниц", "суббот", "воскресен")
@@ -17,7 +18,13 @@ MONTHS = "января февраля марта апреля мая июня и
 FOOD = re.compile(r"поесть|перекус|пообед|поужин|позавтрак|кафе|кофе|ресторан|пицц")
 NEAR = re.compile(r"рядом|близко|неподал[её]ку|поблизости|около|возле|там")
 SIGHTS = re.compile(r"что (?:стоит |можно )?(?:посмотреть|посетить|увидеть)|куда сходить|достопримечательност|покажи места")
-HOURS = re.compile(r"открыт|закрыт|режим работы|час[ыаов]|расписани|работает|посетить|пускают")
+HOURS = re.compile(r"открыт|закрыт|режим работы|час[ыаов]|расписани|работает|посетить|пускают|когда можно")
+ACCESS_NOTES = {
+    "walk": "У прогулочного маршрута нет общего расписания. У заведений свой режим работы.",
+    "exterior": "Остановка рассчитана на осмотр с улицы. Для входа в здание проверьте сайт.",
+    "departure": "Время отправления и свободные места проверьте у оператора на выбранную дату.",
+    "grounds": "Точные часы доступа на территорию на эту дату не подтверждены.",
+}
 
 
 def forms(row):
@@ -55,6 +62,15 @@ def requested_date(text, today, trip, previous=None):
     if numeric or named:
         day, month, year = (numeric or named).groups()
         month = int(month) if numeric else MONTHS.index(month) + 1
+        if not year and trip and isinstance(trip, dict) and trip.get("start") and trip.get("end"):
+            start, end = (date.fromisoformat(trip[k]) for k in ("start", "end"))
+            for candidate in (start.year, end.year):
+                try:
+                    visit_day = date(candidate, month, int(day))
+                except ValueError:
+                    continue
+                if start <= visit_day <= end:
+                    return visit_day
         return date(int(year or today.year), month, int(day))
     for word, delta in (("послезавтра", 2), ("завтра", 1), ("сегодня", 0), ("вчера", -1)):
         if word in text:
@@ -76,16 +92,16 @@ def attraction(row, day, now, checks, rules):
     key = row["id"]
     rule = rules.get(key)
     status = visit(rule, day, now, checks)
-    summary = row["summary"] or row["aliases"][0] + "."
+    summary = row["summary"]
     if row["checked_at"] and now - datetime.fromisoformat(row["checked_at"]) > timedelta(days=365):
         row = dict(row, coordinates=None)
     sources = []
     if rule:
         sources.append(dict(id="hours-" + key, title=row["name"] + " · расписание",
                             url=rule["url"], checked_at=status["checked_at"] or rule["checked_at"]))
-    if not rule and row.get("official_checked_at"):
+    if not rule and row.get("official_url"):
         sources.append(dict(id="site-" + key, title=row["name"], url=row["official_url"],
-                            checked_at=row["official_checked_at"]))
+                            checked_at=row.get("official_checked_at")))
     if row["url"]:
         sources.append(dict(id="geo-" + key, title=row["name"], url=row["url"], checked_at=row["checked_at"]))
     if status["status"] == "open":
@@ -96,12 +112,15 @@ def attraction(row, day, now, checks, rules):
             summary += " " + rule["entry"]
     elif status["status"] == "closed":
         summary += " В этот день закрыто."
+    elif status.get("window"):
+        summary += " " + status["window"]
+    elif row["access"] in ACCESS_NOTES:
+        summary += " " + ACCESS_NOTES[row["access"]]
     else:
         summary += " Расписание на эту дату не подтверждено."
     lat, lon = row["coordinates"] or (None, None)
     return dict(id=key, city=row["city"], kind="attraction", name=row["name"], summary=summary,
-                address={"vienna-3": "Prinz-Eugen-Straße 27, 1030 Wien",
-                         "barcelona-0": "Carrer de la Marina"}.get(key),
+                address=row.get("address"),
                 lat=lat, lon=lon, official_url=row["official_url"], ticket_url=row["ticket_url"],
                 visit=status, sources=sources)
 
@@ -208,7 +227,7 @@ def recommend(index, messages, city="", trip=None, *, now=None, checks=None, rul
         if not cards:
             return gap("Поблизости нет подтверждённых вариантов с такими условиями.")
     else:
-        rows = matches or [s for s in STOPS if s["city"] == city and s["id"] in rules]
+        rows = matches or [BY_ID[key] for key in rules if BY_ID[key]["city"] == city]
         if not matches:
             rows.sort(key=lambda s: rules[s["id"]]["week"].count(None))
         if not matches and re.search(r"три|несколько|подборк|топ", text):

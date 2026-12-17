@@ -5,7 +5,7 @@ import json
 import os
 from datetime import datetime, timezone
 from pathlib import Path
-from server import HERE,snapshot,generate
+from server import HERE,snapshot,generate,local_model
 from search import Index
 
 BENCH = HERE.parent/"benchmark"
@@ -68,11 +68,14 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser()
     parser.add_argument("--out",type=Path)
     parser.add_argument("--llm",action="store_true")
+    parser.add_argument("--gguf",type=Path,help="Run a local GGUF model for this evaluation")
+    parser.add_argument("--llama-server",default="llama-server")
     parser.add_argument("--course",action="store_true",help="Evaluate the 30-document European course subset")
     args=parser.parse_args()
-    if args.llm and not os.getenv("RAG_MODEL"):
+    if args.llm and not args.gguf and not os.getenv("RAG_MODEL"):
         parser.error("--llm requires RAG_MODEL")
-    report=run(args.llm,args.course)
+    with local_model(args.gguf, args.llama_server):
+        report=run(args.llm or bool(args.gguf),args.course)
     if args.out:
         args.out.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print("Index only:",{k:v for k,v in report["index_only"].items() if k!="cases"})

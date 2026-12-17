@@ -3,11 +3,14 @@ import sqlite3
 import unittest
 from contextlib import closing
 from datetime import timedelta
+from http.client import HTTPConnection
+from http.server import ThreadingHTTPServer
+from threading import Thread
 from unittest.mock import Mock, patch
 
 from freshness import RULES, cached, fingerprint, refresh_hours, visit
 from recommendations import STOPS, local_today, recommend
-from server import HERE, Index, generate, snapshot
+from server import HERE, Handler, Index, generate, snapshot
 from travel_benchmark import NOW, run
 
 
@@ -115,3 +118,28 @@ class RecommendationTests(unittest.TestCase):
         for row in run()["cards"]["cases"]:
             self.assertTrue(row.get("correct", row.get("rejected")), row)
 
+    def test_http_contracts(self):
+        self.index.schedule_checks = {}
+        with patch("server.catalog_cache.current", return_value=self.index), patch.dict(
+                "os.environ", RAG_MODEL=""), patch.object(Handler, "log_message"):
+            with ThreadingHTTPServer(("127.0.0.1", 0), Handler) as http:
+                worker = Thread(target=http.serve_forever)
+                worker.start()
+                try:
+                    with closing(HTTPConnection(*http.server_address, timeout=5)) as client:
+                        def ask(endpoint, text):
+                            body = dict(messages=[dict(role="user", content=text)])
+                            client.request("POST", endpoint, json.dumps(body))
+                            response = client.getresponse()
+                            self.assertEqual(response.status, 200)
+                            return json.load(response)
+
+                        self.assertEqual(ask("/api/intent", "Адрес Орсе?")["intent"], "lookup")
+                        self.assertNotIn("places", ask("/api/chat", "Адрес Орсе?"))
+                        reply = ask("/api/chat", "Что посмотреть в Вене завтра?")
+                        self.assertEqual(reply["places"][0]["id"], "vienna-3")
+                        client.request("GET", "/api/ticket-availability?place=unsupported")
+                        self.assertEqual(json.load(client.getresponse()), {"status": "unsupported"})
+                finally:
+                    http.shutdown()
+                    worker.join()

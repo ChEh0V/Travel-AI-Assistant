@@ -1,0 +1,182 @@
+[
+  {
+    "id": "Вена",
+    "messages": [
+      "Что посмотреть в Вене завтра?"
+    ],
+    "relevant": [
+      "hours-vienna-3"
+    ],
+    "fact": "Бельведер",
+    "status": "open"
+  },
+  {
+    "id": "Париж",
+    "messages": [
+      "Открыт Лувр в Париже 25 декабря?"
+    ],
+    "relevant": [
+      "hours-paris-0"
+    ],
+    "fact": "Лувр",
+    "status": "closed"
+  },
+  {
+    "id": "Рим",
+    "messages": [
+      "Colosseo открыт 18.12.2026?"
+    ],
+    "relevant": [
+      "hours-rome-0"
+    ],
+    "fact": "15:30",
+    "status": "open"
+  },
+  {
+    "id": "Прага",
+    "messages": [
+      "Что посетить в Праге завтра?"
+    ],
+    "relevant": [
+      "hours-prague-3"
+    ],
+    "fact": "06:00–22:00",
+    "status": "open"
+  },
+  {
+    "id": "Барселона",
+    "messages": [
+      "Когда открыта Саграда Фамилья 26 декабря?"
+    ],
+    "relevant": [
+      "hours-barcelona-0"
+    ],
+    "fact": "09:00–14:00",
+    "status": "open"
+  },
+  {
+    "id": "Лиссабон",
+    "messages": [
+      "Что посмотреть в Лиссабоне в субботу?"
+    ],
+    "relevant": [
+      "hours-lisbon-7"
+    ],
+    "fact": "10:00–21:00",
+    "status": "open"
+  },
+  {
+    "id": "Пикассо в Испании",
+    "messages": [
+      "Открыт музей Пикассо в Барселоне завтра?"
+    ],
+    "relevant": [
+      "hours-barcelona-3"
+    ],
+    "fact": "10:00–19:00",
+    "status": "open"
+  },
+  {
+    "id": "Пикассо во Франции",
+    "messages": [
+      "Адрес музея Пикассо в Париже?"
+    ],
+    "relevant": [
+      "D14"
+    ],
+    "fact": "5 rue Thorigny"
+  },
+  {
+    "id": "продолжение",
+    "messages": [
+      "Бельведер",
+      "А там открыто в понедельник?"
+    ],
+    "relevant": [
+      "hours-vienna-3"
+    ],
+    "fact": "09:00–19:00",
+    "status": "open"
+  },
+  {
+    "id": "еда",
+    "messages": [
+      "Верхний Бельведер",
+      "А где рядом поесть?"
+    ],
+    "relevant": [
+      "V1269208764"
+    ],
+    "fact": "1517 м"
+  },
+  {
+    "id": "устарело",
+    "messages": [
+      "Открыт ли Лувр завтра?"
+    ],
+    "relevant": [
+      "hours-paris-0"
+    ],
+    "fact": "не подтверждено",
+    "status": "unknown",
+    "fixture": "stale"
+  },
+  {
+    "id": "конфликт",
+    "messages": [
+      "Открыт Лувр сегодня?"
+    ],
+    "relevant": [
+      "hours-paris-0"
+    ],
+    "fact": "не подтверждено",
+    "status": "unknown",
+    "fixture": "changed"
+  },
+  {
+    "id": "неоднозначность",
+    "messages": [
+      "Лувр и музей Орсе",
+      "А где рядом поесть?"
+    ],
+    "relevant": [],
+    "fact": "Какой"
+  },
+  {
+    "id": "нет точки",
+    "messages": [
+      "Где рядом поесть?"
+    ],
+    "relevant": [],
+    "fact": "Какое"
+  },
+  {
+    "id": "условия",
+    "messages": [
+      "Что посмотреть в Вене в «Музее выдумок»?"
+    ],
+    "relevant": [],
+    "fact": "Уточните"
+  },
+  {
+    "id": "расписание",
+    "messages": [
+      "Открыт Бельведер 24 декабря?"
+    ],
+    "relevant": [
+      "hours-vienna-3"
+    ],
+    "fact": "09:00–14:00",
+    "status": "open"
+  },
+  {
+    "id": "Орсе",
+    "messages": [
+      "Адрес Орсе?"
+    ],
+    "relevant": [
+      "D01"
+    ],
+    "fact": "1 rue de Bellechasse"
+  }
+]

@@ -25,12 +25,18 @@ async function run() {
     await check();
     assert.equal(intentCalls, 0);
     await page.locator('#new-trip').click();
+    await send('хочу в лиссабон с друзьями на 2 дня');
+    await check();
+    const trip = await page.evaluate(() => JSON.parse(localStorage.getItem('travelai-chat-v2')));
+    assert.equal(trip.preferences.company, 'С друзьями');
+    assert.equal(intentCalls, 0);
+    await page.locator('#new-trip').click();
     await send('Подбери город на 2 дня');
     assert.ok(await page.locator('.destination-offer').count());
     await send('лиссабон');
     await check();
     assert.equal(intentCalls, 1);
-    console.log('Both Lisbon flows produce a two-day route.');
+    console.log('All three Lisbon flows produce a two-day route.');
   } finally {
     await browser.close();
   }

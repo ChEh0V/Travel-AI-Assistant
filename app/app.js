@@ -388,9 +388,13 @@ async function ask(text,{settings=false,command=false}={}){text=text.trim();if(!
   if(selected){
    text='Составь маршрут по городу '+selected.name+' на '+(previous.criteria?.days??state.days)+' дня';
    command=true;
-  }else if(/(?:составь(?:те)?|собери(?:те)?|построй(?:те)?|сделай(?:те)?)\s+(?:мне\s+)?(?:маршрут|план)/i.test(query)){
+  }else{
    const cities=Object.values(DESTINATIONS).filter(city=>city.keys.some(key=>query.includes(key)));
-   command=cities.length===1;
+   const explicitPlan=/(?:составь(?:те)?|собери(?:те)?|построй(?:те)?|сделай(?:те)?)\s+(?:мне\s+)?(?:маршрут|план)/i.test(query);
+   const tripDuration=/(?:на|за)\s*(?:[1-3]|один|одну|два|двое|три)\s*(?:дн|ден|сут)/i.test(query);
+   const destinationTrip=tripDuration&&cities[0]?.keys.some(key=>query.includes(' в '+key))&&
+    /^(?:хочу|еду|поеду|собираюсь|планирую|лечу|полечу)(?:\s|$)/i.test(query);
+   command=cities.length===1&&(explicitPlan||destinationTrip);
   }
  }
  const trip=state;readingChat=!settings&&!command;state.messages.push({role:'user',content:typedText});if(!settings)$('input').value='';renderChat();setBusy(true);const typing=messageElement({role:'assistant',content:'Готовлю ответ…'});typing.classList.add('typing');$('chat').append(typing);$('chat').scrollTop=$('chat').scrollHeight;try{

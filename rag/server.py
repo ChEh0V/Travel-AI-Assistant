@@ -19,7 +19,7 @@ from urllib.parse import parse_qs, urlsplit
 
 from availability import PROVIDERS
 from freshness import cached, refresh_hours
-from recommendations import recommend
+from recommendations import STOPS, mentioned, recommend
 from catalog import fetch_catalog
 from europe import fetch_guides, destinations, REGIONS
 from search import Index, event_topic
@@ -230,8 +230,42 @@ def connection_reply(question):
         sources.append(dict(id="OBB",credit="Расписание ÖBB",url="https://www.oebb.at/en/fahrplan/fahrplanauskunft"))
     return dict(reply=reply,sources=sources,hits=[],status="insufficient" if missing_origin else "answered",mode="official")
 
+FUN_PLACES = re.compile(r"(?:вес[её]л\w*|развлечени\w*|повеселиться|развлечься)", re.I)
+FUN_CITY_QUESTION = "В каком городе подбираем весёлые места?"
+
+
+def fun_places_request(text):
+    return bool(FUN_PLACES.search(text) and re.search(
+        r"мест[аое]?\b|куда\b|хочу\b|давай\b|развлечени\w*|повеселиться|развлечься", text, re.I))
+
+
+def wants_fun_places(messages, index):
+    text = messages[-1]["content"]
+    return fun_places_request(text) or (
+        len(messages) >= 2 and messages[-2]["role"] == "assistant"
+        and messages[-2]["content"] == FUN_CITY_QUESTION
+        and len(text.split()) <= 4 and bool(index and index.guide_ids(text))
+    )
+
+
+def accepted_place(messages, city):
+    if len(messages) < 2 or messages[-2]["role"] != "assistant":
+        return None
+    if not re.fullmatch(r"(?:давай(?:те)?|да|ок(?:ей)?|согласен|согласна)[.!\s]*",
+                        messages[-1]["content"].strip(), re.I):
+        return None
+    suggestion = re.match(r"Можно выбрать «([^»]+)»", messages[-2]["content"])
+    if suggestion:
+        stops = mentioned(suggestion[1], city)
+        if len(stops) == 1:
+            return stops[0]
+    return None
+
+
 def interpret_turn(messages, city, index=None):
     fallback = dict(intent="lookup", query=messages[-1]["content"], city="")
+    if wants_fun_places(messages, index) or accepted_place(messages, city):
+        return fallback
     connection = connection_question(messages,index)
     if connection:
         return dict(intent="transport", query=connection, city="")
@@ -266,6 +300,7 @@ def plan_advice(messages, context):
         return dict(reply="Укажите город и соберите маршрут, чтобы подобрать занятие на одной из остановок.",
                     mode="extractive")
     activities = (
+        "выбрать оживлённый участок для прогулки и посмотреть, что происходит вокруг",
         "устроить фотопрогулку по окрестностям",
         "попробовать найти три необычные детали по пути",
         "прогуляться без спешки и выбрать любимый вид",
@@ -402,6 +437,32 @@ class Handler(SimpleHTTPRequestHandler):
             question = connection or messages[-1]["content"]
             return self.send_json(200,airport_reply(index,question,city)
                                   or connection_reply(question))
+        if wants_fun_places(messages, index) and event_topic(messages) is None:
+            for entry in reversed(messages):
+                if entry["role"] != "user":
+                    continue
+                codes = {index.guides[key]["code"] for key in index.guide_ids(entry["content"])}
+                if len(codes) > 1:
+                    return self.send_json(200, dict(reply=FUN_CITY_QUESTION, mode="extractive"))
+                if codes:
+                    city = codes.pop()
+                    break
+                if entry is messages[-1] and city:
+                    break
+            names = [stop["name"] for stop in STOPS if stop["city"] == city]
+            if not names:
+                return self.send_json(200, dict(reply=FUN_CITY_QUESTION, mode="extractive"))
+            request = messages
+            if not fun_places_request(messages[-1]["content"]):
+                request = [*messages[:-1], dict(role="user", content="Подбери весёлое место в этом городе.")]
+            return self.send_json(200, plan_advice(request, "Места из каталога: " + ", ".join(names)))
+        selected = accepted_place(messages, city)
+        if selected:
+            followup = [*messages[:-1], dict(role="user", content="Что посмотреть: " + selected["name"])]
+            card = recommend(index, followup, selected["city"], data.get("trip_dates"),
+                             checks=index.schedule_checks)
+            if card and card.get("places"):
+                return self.send_json(200, card)
         recommendation = recommend(index, messages, city, data.get("trip_dates"),
                                    checks=index.schedule_checks)
         if recommendation is not None:

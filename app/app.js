@@ -378,7 +378,22 @@ $('route-start').onchange=event=>{
  save();
 };
 function setBusy(value){busy=value;$('send').disabled=value;$('new-trip').disabled=value;$('trips-new').disabled=value;document.querySelectorAll('[data-prompt]').forEach(b=>b.disabled=value);renderRoute();renderHistory();renderTrips();renderBudget();renderCompanion();}
-async function ask(text,{settings=false,command=false}={}){text=text.trim();if(!text||busy)return;const trip=state;readingChat=!settings&&!command;state.messages.push({role:'user',content:text});if(!settings)$('input').value='';renderChat();setBusy(true);const typing=messageElement({role:'assistant',content:'Готовлю ответ…'});typing.classList.add('typing');$('chat').append(typing);$('chat').scrollTop=$('chat').scrollHeight;try{
+async function ask(text,{settings=false,command=false}={}){text=text.trim();if(!text||busy)return;
+ const typedText=text;
+ if(!settings&&!command){
+  const query=text.toLowerCase().replace(/[.!?]+$/,'').trim();
+  const previous=state.messages.at(-1);
+  const selected=previous?.kind==='destinations'&&Object.values(DESTINATIONS).find(city=>
+   city.name.toLowerCase()===query||city.keys.includes(query));
+  if(selected){
+   text='Составь маршрут по городу '+selected.name+' на '+(previous.criteria?.days??state.days)+' дня';
+   command=true;
+  }else if(/(?:составь(?:те)?|собери(?:те)?|построй(?:те)?|сделай(?:те)?)\s+(?:мне\s+)?(?:маршрут|план)/i.test(query)){
+   const cities=Object.values(DESTINATIONS).filter(city=>city.keys.some(key=>query.includes(key)));
+   command=cities.length===1;
+  }
+ }
+ const trip=state;readingChat=!settings&&!command;state.messages.push({role:'user',content:typedText});if(!settings)$('input').value='';renderChat();setBusy(true);const typing=messageElement({role:'assistant',content:'Готовлю ответ…'});typing.classList.add('typing');$('chat').append(typing);$('chat').scrollTop=$('chat').scrollHeight;try{
  if(!settings&&!command){
   const context={...state,city:state.plan.length?state.city:''};
   const turn=await requestChat(state.messages,context,undefined,'/api/intent');
@@ -434,7 +449,9 @@ if(!settings&&state.plan.length&&/^(?:покажи|пришли|выведи)\s+
  state.messages.push(tripPlanMessage(planText()+'\n\n'+planTimingNote()));
  return;
 }
-if(!settings)state.preferences=TravelTools.infer(text,state.preferences);const response=await (settings?tripAdvice(state.messages,state):getReply(state.messages,state));if(response.action==='replace'){
+if(!settings)state.preferences=TravelTools.infer(text,state.preferences);
+const planningMessages=text===typedText?state.messages:[...state.messages.slice(0,-1),{role:'user',content:text}];
+const response=await (settings?tripAdvice(planningMessages,state):getReply(planningMessages,state));if(response.action==='replace'){
  const {day,index,replacementId}=response.replacement;
  const old=state.plan[day]?.[index];
  let reply;

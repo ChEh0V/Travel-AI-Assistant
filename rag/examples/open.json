@@ -1,0 +1,57 @@
+{
+  "status": "answered",
+  "mode": "extractive",
+  "reply": "Бельведер — Верхний Бельведер. Часы работы 09:00–18:00. Вход по временному слоту. [hours-vienna-3]",
+  "hits": [
+    "hours-vienna-3"
+  ],
+  "sources": [
+    {
+      "id": "hours-vienna-3",
+      "title": "Бельведер · расписание",
+      "url": "https://www.belvedere.at/en/visit",
+      "checked_at": "2026-12-17T05:33:09.952724+00:00"
+    },
+    {
+      "id": "geo-vienna-3",
+      "title": "Бельведер",
+      "url": "https://en.wikipedia.org/wiki/Belvedere,_Vienna",
+      "checked_at": "2026-12-17T05:33:30.404672+00:00"
+    }
+  ],
+  "places": [
+    {
+      "id": "vienna-3",
+      "city": "vienna",
+      "kind": "attraction",
+      "name": "Бельведер",
+      "summary": "Верхний Бельведер. Часы работы 09:00–18:00. Вход по временному слоту.",
+      "address": "Prinz-Eugen-Straße 27, 1030 Wien",
+      "lat": 48.19417,
+      "lon": 16.38028,
+      "official_url": "https://www.belvedere.at/en/visit",
+      "ticket_url": "https://www.belvedere.at/en/visit",
+      "visit": {
+        "date": "2026-12-18",
+        "status": "open",
+        "checked_at": "2026-12-17T05:33:09.952724+00:00",
+        "source_url": "https://www.belvedere.at/en/visit",
+        "hours": "09:00–18:00"
+      },
+      "sources": [
+        {
+          "id": "hours-vienna-3",
+          "title": "Бельведер · расписание",
+          "url": "https://www.belvedere.at/en/visit",
+          "checked_at": "2026-12-17T05:33:09.952724+00:00"
+        },
+        {
+          "id": "geo-vienna-3",
+          "title": "Бельведер",
+          "url": "https://en.wikipedia.org/wiki/Belvedere,_Vienna",
+          "checked_at": "2026-12-17T05:33:30.404672+00:00"
+        }
+      ]
+    }
+  ]
+}

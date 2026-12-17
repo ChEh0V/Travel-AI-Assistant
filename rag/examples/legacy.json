@@ -1,0 +1,16 @@
+{
+  "reply": "Орсе — Адрес: 1 rue de Bellechasse [D01]",
+  "sources": [
+    {
+      "id": "D01",
+      "url": "https://pop.culture.gouv.fr/notice/museo/M5060",
+      "checked": "2026-11-23"
+    }
+  ],
+  "hits": [
+    "D01"
+  ],
+  "status": "answered",
+  "query": "адрес орсе? Орсе Адрес Musée d'Orsay",
+  "mode": "extractive"
+}

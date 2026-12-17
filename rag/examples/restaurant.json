@@ -1,0 +1,115 @@
+{
+  "status": "answered",
+  "mode": "extractive",
+  "reply": "Cheng Chinese Cuisine — Ресторан, 1517 м по прямой от точки «Бельведер». [V1269208764]\nChamäleon — Ресторан, 1574 м по прямой от точки «Бельведер». [V1567104171]\nHaas & Haas — Ресторан, 1602 м по прямой от точки «Бельведер». [V14958728806]",
+  "hits": [
+    "V1269208764",
+    "V1567104171",
+    "V14958728806",
+    "V1957695900",
+    "V1478928080"
+  ],
+  "sources": [
+    {
+      "id": "V1269208764",
+      "title": "Cheng Chinese Cuisine",
+      "url": "https://www.openstreetmap.org/node/269208764",
+      "checked_at": "2026-11-26"
+    },
+    {
+      "id": "V1567104171",
+      "title": "Chamäleon",
+      "url": "https://www.openstreetmap.org/node/567104171",
+      "checked_at": "2026-11-26"
+    },
+    {
+      "id": "V14958728806",
+      "title": "Haas & Haas",
+      "url": "https://www.openstreetmap.org/node/4958728806",
+      "checked_at": "2026-11-26"
+    }
+  ],
+  "places": [
+    {
+      "id": "V1269208764",
+      "city": "vienna",
+      "name": "Cheng Chinese Cuisine",
+      "kind": "restaurant",
+      "summary": "Ресторан, 1517 м по прямой от точки «Бельведер».",
+      "distance_m": 1517,
+      "lat": 48.2071903,
+      "lon": 16.3741585,
+      "address": "Singerstraße 11a",
+      "official_url": null,
+      "ticket_url": null,
+      "sources": [
+        {
+          "id": "V1269208764",
+          "title": "Cheng Chinese Cuisine",
+          "url": "https://www.openstreetmap.org/node/269208764",
+          "checked_at": "2026-11-26"
+        }
+      ],
+      "visit": {
+        "date": "2026-12-17",
+        "status": "unknown",
+        "checked_at": null,
+        "source_url": null
+      }
+    },
+    {
+      "id": "V1567104171",
+      "city": "vienna",
+      "name": "Chamäleon",
+      "kind": "restaurant",
+      "summary": "Ресторан, 1574 м по прямой от точки «Бельведер».",
+      "distance_m": 1574,
+      "lat": 48.2077601,
+      "lon": 16.3743609,
+      "address": "Blutgasse 3",
+      "official_url": null,
+      "ticket_url": null,
+      "sources": [
+        {
+          "id": "V1567104171",
+          "title": "Chamäleon",
+          "url": "https://www.openstreetmap.org/node/567104171",
+          "checked_at": "2026-11-26"
+        }
+      ],
+      "visit": {
+        "date": "2026-12-17",
+        "status": "unknown",
+        "checked_at": null,
+        "source_url": null
+      }
+    },
+    {
+      "id": "V14958728806",
+      "city": "vienna",
+      "name": "Haas & Haas",
+      "kind": "restaurant",
+      "summary": "Ресторан, 1602 м по прямой от точки «Бельведер».",
+      "distance_m": 1602,
+      "lat": 48.207946,
+      "lon": 16.3739521,
+      "address": null,
+      "official_url": null,
+      "ticket_url": null,
+      "sources": [
+        {
+          "id": "V14958728806",
+          "title": "Haas & Haas",
+          "url": "https://www.openstreetmap.org/node/4958728806",
+          "checked_at": "2026-11-26"
+        }
+      ],
+      "visit": {
+        "date": "2026-12-17",
+        "status": "unknown",
+        "checked_at": null,
+        "source_url": null
+      }
+    }
+  ]
+}

@@ -124,14 +124,14 @@ def periodic(hours):
             print("Refresh failed:",error,file=sys.stderr,flush=True)
         time.sleep(hours*3600)
 
-def request_completion(messages, max_tokens):
+def request_completion(messages, max_tokens, *, timeout=90):
     model = os.getenv("RAG_MODEL")
     endpoint = os.getenv("RAG_LLM_URL","http://127.0.0.1:11434/v1/chat/completions")
     headers = {"Content-Type":"application/json"}
     if os.getenv("RAG_API_KEY"):
         headers["Authorization"]="Bearer "+os.environ["RAG_API_KEY"]
     req = Request(endpoint,json.dumps(dict(model=model,messages=messages,temperature=0,max_tokens=max_tokens)).encode(),headers)
-    with urlopen(req,timeout=90) as response:
+    with urlopen(req,timeout=timeout) as response:
         return json.load(response)["choices"][0]["message"]["content"]
 
 TRAVEL_CONNECTION = re.compile(
@@ -232,6 +232,16 @@ def connection_reply(question):
 
 FUN_PLACES = re.compile(r"(?:вес[её]л\w*|развлечени\w*|повеселиться|развлечься)", re.I)
 FUN_CITY_QUESTION = "В каком городе подбираем весёлые места?"
+DESTINATION_WISH = re.compile(
+    r"^(?:я\s+)?(?:(?:хочу|хотел[аи]? бы|собираюсь|планирую)"
+    r"(?:\s+(?:поехать|съездить|полететь|слетать|отправиться))?"
+    r"|еду|поеду|лечу|полечу|поездка|путешествие)\s+(?:в|во|на)\s+(.+?)"
+    r"(?:\s+на\s+(?:выходные|(?:\d+|один|два|три|четыре|пять)\s+(?:день|дня|дней)))?[.!?]*", re.I)
+
+
+def requested_destination(question, index):
+    match = DESTINATION_WISH.fullmatch(question.strip())
+    return index.destination_guide(match[1]) if match else None
 
 
 def fun_places_request(text):
@@ -262,13 +272,40 @@ def accepted_place(messages, city):
     return None
 
 
+def chat_meta_intent(question):
+    text = re.sub(r"[^\w]+", " ", question.casefold().replace("ё", "е")).strip()
+    if re.fullmatch(r"привет(?: попутчик)?|здравствуйте|добрый (?:день|вечер)|доброе утро", text):
+        return "greeting"
+    if re.fullmatch(r"(?:(?:qwen|квен) )?(?:(?:ты )?на месте|(?:модель|qwen|квен) (?:работает|запущен[ао]?|подключен[ао]?))", text):
+        return "model_status"
+    return None
+
+def chat_meta_reply(intent):
+    if intent == "greeting":
+        reply = "Привет! Куда планируете поездку?"
+    elif not os.getenv("RAG_MODEL"):
+        reply = "Сейчас «Попутчик» работает в режиме ответов по документам. Языковая модель не подключена."
+    else:
+        try:
+            request_completion([{"role": "user", "content": "Reply with OK."}], 8, timeout=5)
+        except (OSError, ValueError, KeyError, IndexError, TypeError):
+            reply = "Модель настроена, но сейчас не ответила на проверочный запрос."
+        else:
+            reply = "Я на связи. Языковая модель ответила на проверочный запрос."
+    return dict(reply=reply, sources=[], hits=[], status="answered", mode="conversation")
+
 def interpret_turn(messages, city, index=None):
     fallback = dict(intent="lookup", query=messages[-1]["content"], city="")
+    meta = chat_meta_intent(fallback["query"])
+    if meta:
+        return dict(fallback,intent=meta)
     if wants_fun_places(messages, index) or accepted_place(messages, city):
         return fallback
     connection = connection_question(messages,index)
     if connection:
         return dict(intent="transport", query=connection, city="")
+    if index is not None and (destination := requested_destination(fallback["query"], index)):
+        return dict(intent="destination", query="Расскажи про " + destination["name"], city=destination["code"])
     # A supported place lookup must not trigger the destination picker.
     if index is not None and recommend(index, messages, city) is not None:
         return fallback
@@ -429,6 +466,9 @@ class Handler(SimpleHTTPRequestHandler):
                 raise ValueError()
         except (ValueError,KeyError,TypeError):
             return self.send_json(400,{"error":"Invalid question"})
+        meta = chat_meta_intent(messages[-1]["content"])
+        if meta and self.path == "/api/chat":
+            return self.send_json(200,chat_meta_reply(meta))
         index = catalog_cache.current()
         if self.path == "/api/intent":
             return self.send_json(200,interpret_turn(messages,city,index))

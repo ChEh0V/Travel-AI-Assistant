@@ -5,7 +5,7 @@ import unittest
 from datetime import datetime,timezone
 from unittest.mock import patch
 from urllib.error import URLError
-from server import airport_reply,connection_reply,interpret_turn,Index,generate,plan_advice,replace_base_catalog,snapshot, CatalogCache
+from server import chat_meta_reply,airport_reply,connection_reply,interpret_turn,Index,generate,plan_advice,replace_base_catalog,snapshot, CatalogCache
 from venues import LODGING
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -138,6 +138,22 @@ class SystemTests(unittest.TestCase):
         self.assertEqual(set(reply["hits"]),{"V01","V02"})
         self.assertTrue(all("fcbarcelona" not in source["url"] for source in reply["sources"]))
 
+    def test_food_followup_uses_city_of_named_club(self):
+        index = Index(snapshot())
+        history = []
+        for question in ("Хочу посмотреть матч Барсы", "Как называется стадион?"):
+            history.append(dict(role="user", content=question))
+            answer = index.ask(history)
+            self.assertIn("Spotify Camp Nou", answer["reply"])
+            history.append(dict(role="assistant", content=answer["reply"]))
+
+        catalan = index.ask([*history, dict(role="user", content="Где поесть традиционную каталонскую еду?")])
+        self.assertEqual(set(catalan["hits"]), {"V01", "V02"})
+
+        vienna = index.ask([*history, dict(role="user", content="Где поесть в Вене?")])
+        self.assertTrue(vienna["hits"])
+        self.assertEqual({index.venues[key]["code"] for key in vienna["hits"]}, {"vienna"})
+
     def test_city_discovery_records(self):
         index=Index(snapshot())
         for question, names in (
@@ -170,6 +186,23 @@ class SystemTests(unittest.TestCase):
         self.assertEqual(turn["intent"],"transport")
         self.assertEqual(connection_reply(turn["query"])["status"],"answered")
 
+    def test_explicit_destination_does_not_trigger_city_picker(self):
+        index = Index(snapshot())
+        with patch("server.request_completion") as completion:
+            for question, code in (
+                ("хочу в барсу", "barcelona"),
+                ("хочу поехать в лиссабон", "lisbon"),
+                ("Собираюсь в Прагу на три дня", "prague"),
+                ("Хочу поехать в Берлин", "berlin"),
+                ("Планирую съездить в Испанию", "ES"),
+            ):
+                with self.subTest(question=question):
+                    turn = interpret_turn([dict(role="user", content=question)], "vienna", index)
+                    self.assertEqual((turn["intent"], turn["city"]), ("destination", code))
+                    guide = index.ask([dict(role="user", content=turn["query"])])
+                    self.assertEqual({index.guides[key]["code"] for key in guide["hits"]}, {code})
+            completion.assert_not_called()
+
     def test_airport_codes_transfers_and_departure_sources(self):
         index = Index(snapshot())
         for question, expected in (
@@ -200,6 +233,19 @@ class SystemTests(unittest.TestCase):
             self.assertIn(airport,answer["reply"])
             self.assertTrue(any(s["credit"]=="Табло "+airport and domain in s["url"] for s in answer["sources"]))
         self.assertIn("код",airport_reply(index,"Табло вылетов")["reply"])
+
+    def test_greeting_and_model_status_bypass_search(self):
+        for question, intent in (("привет", "greeting"), ("квен ты на месте?", "model_status")):
+            with patch("server.request_completion") as completion:
+                turn = interpret_turn([dict(role="user",content=question)], "")
+                self.assertEqual(turn["intent"], intent)
+                completion.assert_not_called()
+        self.assertIn("Куда", chat_meta_reply("greeting")["reply"])
+        with patch.dict("os.environ", {"RAG_MODEL": "qwen"}):
+            with patch("server.request_completion", return_value="OK"):
+                self.assertIn("модель ответила",chat_meta_reply("model_status")["reply"])
+            with patch("server.request_completion", side_effect=TimeoutError):
+                self.assertIn("не ответила",chat_meta_reply("model_status")["reply"])
 
     def test_city_switch(self):
         self.assertEqual(self.ask("Адрес Орсе","А какие события в Риме?")["sources"],[])

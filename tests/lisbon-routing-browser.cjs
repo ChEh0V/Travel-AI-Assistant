@@ -16,6 +16,18 @@ async function run() {
       assert.equal(await last.locator('.reply-day').count(), 2);
     };
     await page.goto('http://127.0.0.1:8017/#chat');
+    // Воспроизводим старый клиентский поиск, который не принимал выбранный город.
+    await page.evaluate(() => {
+      const search = Companion.search;
+      Companion.search = (text, origin, limit) => search(text, origin, limit);
+    });
+    await send('хочу поехать в лиссабон');
+    const cards = page.locator('.destination-offer');
+    assert.deepEqual(await cards.locator('h3').allTextContents(), ['Лиссабон']);
+    await cards.getByRole('button', {name: /Выбрать и собрать маршрут/}).click();
+    await page.waitForFunction(() => !document.querySelector('#send').disabled);
+    await check();
+    await page.locator('#new-trip').click();
     let intentCalls = 0;
     await page.route('**/api/intent', route => {
       intentCalls++;
@@ -36,7 +48,7 @@ async function run() {
     await send('лиссабон');
     await check();
     assert.equal(intentCalls, 1);
-    console.log('All three Lisbon flows produce a two-day route.');
+    console.log('All four Lisbon flows produce a two-day route.');
   } finally {
     await browser.close();
   }

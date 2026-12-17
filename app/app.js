@@ -408,6 +408,18 @@ async function ask(text,{settings=false,command=false}={}){text=text.trim();if(!
    state.messages.push({role:'assistant',content:answer.reply,sources:answer.sources,places:answer.places});
    return;
   }
+  if(turn.intent==='destination'){
+   if(Object.hasOwn(DESTINATIONS,turn.city)){
+    const criteria=Companion.search(text,null,Infinity,turn.city);
+    criteria.matches=criteria.matches.filter(match=>match.city===turn.city);
+    state.messages.push({role:'assistant',content:'Можно собрать маршрут для этой поездки.',kind:'destinations',criteria});
+   }else{
+    const answer=await requestChat([{role:'user',content:turn.query}],context);
+    if(state!==trip)return;
+    state.messages.push({role:'assistant',content:answer.reply,sources:answer.sources});
+   }
+   return;
+  }
   const pending=state.messages.at(-2)?.climateRequest;
   const preference=Companion.climatePreference(text)||Companion.climatePreference(turn.query);
   const selecting=turn.intent==='destinations'||/(?:хочу|куда|подбери|ищу|поехать|лететь)/i.test(text)&&preference;

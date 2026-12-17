@@ -69,6 +69,7 @@ CONTEXT_CITIES = {
     "munich": r"мюнхен\w*|munich",
     "dortmund": r"дортмунд\w*|dortmund",
 }
+TRAVEL_DESTINATION_ALIASES = {"barcelona": ("барса", "барсу")}
 EVENT_TOPICS = (
     ("football", CITY_CONTEXT_TOPICS["football"]),
     ("theatre", r"\b(?:театр\w*|спектакл\w*|опер[ауые]|мюзикл\w*|балет\w*)\b"),
@@ -166,6 +167,18 @@ class Index:
         return {key for key,d in self.guides.items() if any(
             " "+" ".join(tokens(alias))+" " in phrase for alias in self.guide_forms(d))}
 
+    def destination_guide(self, name):
+        words = tokens(name)
+        matches = [doc for doc in self.guides.values() if any(
+            words == tokens(alias) for alias in (
+                *self.guide_forms(doc), doc["code"], *TRAVEL_DESTINATION_ALIASES.get(doc["code"], ())))]
+        return matches[0] if len(matches) == 1 else None
+
+    def named_city_context(self, text, documents):
+        phrase = " " + " ".join(tokens(text)) + " "
+        return [doc for doc in documents if any(
+            " " + " ".join(tokens(alias)) + " " in phrase for alias in (doc["name"], *doc["aliases"]))]
+
     def airports_for(self, text, city="", *, named_only=False):
         phrase = " "+" ".join(tokens(text))+" "
         airports = [d for d in self.city_context.values() if d["topic"]=="airport"]
@@ -183,7 +196,6 @@ class Index:
 
     def city_context_reply(self,messages,city="",k=5):
         question = messages[-1]["content"].casefold()
-        phrase = " "+" ".join(tokens(question))+" "
         cities = {self.guides[key]["code"] for key in self.guide_ids(question)
                   if self.guides[key]["code"].islower()}
         cities.update(code for code,pattern in CONTEXT_CITIES.items() if re.search(r"\b(?:"+pattern+r")\b",question))
@@ -192,9 +204,7 @@ class Index:
             topic.add("football")
         broad = re.search(r"необычн|скрыт\w* мест|небанальн|что интересного|интересн\w* факт",question)
         local = [d for d in self.city_context.values() if d["topic"]!="airport" and (not cities or d["code"] in cities)]
-        exact = [d for d in local if any(
-            " "+" ".join(tokens(alias))+" " in phrase for alias in (d["name"],*d["aliases"]))
-            and (not topic or d["topic"] in topic)]
+        exact = self.named_city_context(question, (d for d in local if not topic or d["topic"] in topic))
         if not topic and not broad and re.search(r"ресторан|кафе|отел|гостиниц|где (?:там )?поесть",question):
             return None
         if not exact and not topic and not broad:
@@ -294,6 +304,7 @@ class Index:
         # An explicit unknown destination must not be replaced by the trip's city.
         explicit = re.search(r"\b(?:в|во|по|для)\s+\w+", query)
         contextual = not explicit or re.search(r"в этом городе|в текущем городе", query)
+        entity_city = None
         if not destinations and contextual and rewrite:
             for message in reversed(messages[:-1]):
                 if message["role"] == "assistant" and message["content"].startswith("Уточните город, где искать"):
@@ -302,9 +313,19 @@ class Index:
                     destinations = self.guide_ids(message["content"])
                     if destinations:
                         break
+                    matches = self.named_city_context(message["content"], (
+                        doc for doc in self.city_context.values() if doc["topic"] != "airport"))
+                    cities = {doc["code"] for doc in matches}
+                    if len(cities) > 1:
+                        return clarification
+                    if cities:
+                        entity_city = next(iter(cities))
+                        break
         codes = {self.guides[key]["code"] for key in destinations if self.guides[key]["code"].islower()}
-        if not destinations and contextual and city in self.city_guides:
-            codes.add(city)
+        if not destinations and contextual:
+            resolved_city = entity_city or city
+            if resolved_city in self.city_guides:
+                codes.add(resolved_city)
         if not codes:
             return clarification
 

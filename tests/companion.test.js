@@ -2,6 +2,12 @@ const test=require('node:test');const assert=require('node:assert/strict');const
 test('даты и окно прогноза: границы, неверные и дальние даты',()=>{assert.equal(C.forecastWindow('2026-10-22','2026-11-06','2026-10-22'),'available');assert.equal(C.forecastWindow('2026-10-22','2026-11-07','2026-10-22'),'future');assert.equal(C.forecastWindow('2026-10-21','2026-10-22','2026-10-22'),'past');assert.equal(C.dateRange('2026-02-30','2026-03-02').valid,false);assert.equal(C.dateRange('2026-10-24','2026-10-22').valid,false);});
 test('рекомендации по погоде не появляются без прогноза',()=>{const basic=C.packingItems(C.normalizePacking(),null);assert.equal(basic.some(x=>x.id==='rain'),false);const wet=C.packingItems({...C.normalizePacking(),weather:{days:[{rain:80,min:8,max:15,wind:35,uv:2}]}},null);assert.ok(wet.some(x=>x.id==='rain'));assert.ok(wet.some(x=>x.id==='warm'));assert.ok(wet.some(x=>x.id==='wind'));});
 test('подбор моря не обещает цену и сохраняет запрос бюджета',()=>{const result=C.search('Море до 200 евро за 2 дня, спокойно');assert.equal(result.budget,200);assert.equal(result.days,2);assert.deepEqual(result.matches.map(x=>x.city),['barcelona','lisbon']);assert.ok(result.matches.every(x=>!Object.hasOwn(x,'price')));});
+
+test('выбранное направление даёт одну карточку и сохраняет срок поездки', () => {
+ const result = C.search('Собираюсь в Прагу на три дня', null, 3, 'prague');
+ assert.deepEqual(result.matches.map(match => match.city), ['prague']);
+ assert.equal(result.days, 3);
+});
 test('прогноз с отсутствующими значениями отвергается',()=>{assert.throws(()=>C.readForecast({daily:{time:['2026-10-22'],temperature_2m_min:[null],temperature_2m_max:[20]}},'2026-10-22','2026-10-22'));});
 test('свои пункты и отметки сохраняются при нормализации',()=>{const p=C.normalizePacking({checked:{charger:true},custom:[{id:'x',label:'Камера'}]});const items=C.packingItems(p);assert.ok(items.some(x=>x.id==='x'));assert.equal(p.checked.charger,true);});
 test('маршрут из избранного использует только выбранное, без дублей',()=>{const list=[{id:'a',city:'paris',name:'A'},{id:'b',city:'paris',name:'B'},{id:'a',city:'paris',name:'A'},{id:'c',city:'rome',name:'C'}];const plan=C.wishlistPlan(list,'paris',2);assert.equal(plan.length,2);assert.deepEqual(plan.flat().map(p=>p.id),['a','b']);assert.ok(plan.flat().every(p=>p.pinned));assert.equal(Object.hasOwn(list[0],'pinned'),false);assert.throws(()=>C.wishlistPlan(list,'vienna',2));});

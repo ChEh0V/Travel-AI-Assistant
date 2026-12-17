@@ -91,12 +91,15 @@ const Companion = (() => {
   if(!ranked.length)throw Error('archive');
   return ranked.sort((a,b)=>a.distance-b.distance||b.score-a.score).slice(0,3);
  }
- function search(text,origin=null,limit=3){
+ function search(text,origin=null,limit=3,destination=null){
   const q=text.toLowerCase();const sea=/мор[еяю]|пляж|побереж/.test(q),calm=/спокой|неспеш|без спеш|тихо/.test(q),art=/музе|искусств/.test(q),food=/еда|кухн|гастро/.test(q);
   const budget=q.match(/(?:до|бюджет\s*)\s*(\d+(?:[.,]\d+)?)\s*(?:евро|€|eur)/i);const duration=q.match(/(?:за|на)\s*(\d+|два|три|один)\s*(?:дн|ден)/);
   const parsedDays=duration?({два:2,три:3,один:1}[duration[1]]||Number(duration[1])):2;
   const days=Math.max(1,Math.min(3,parsedDays));
-  const matches=Object.entries(profiles).filter(([city])=>city!==origin).filter(([,p])=>!sea||p.tags.includes('sea')||p.tags.includes('coast')).map(([city,p])=>({city,reason:p.reason,score:(sea?(p.tags.includes('sea')?5:3):0)+(calm&&p.tags.includes('calm')?3:0)+(art&&p.tags.includes('art')?3:0)+(food&&p.tags.includes('food')?3:0)})).sort((a,b)=>b.score-a.score).slice(0,limit);
+  const candidates=Object.entries(profiles).filter(([city,profile])=>destination
+   ?city===destination
+   :city!==origin&&(!sea||profile.tags.includes('sea')||profile.tags.includes('coast')));
+  const matches=candidates.map(([city,p])=>({city,reason:p.reason,score:(sea?(p.tags.includes('sea')?5:3):0)+(calm&&p.tags.includes('calm')?3:0)+(art&&p.tags.includes('art')?3:0)+(food&&p.tags.includes('food')?3:0)})).sort((a,b)=>b.score-a.score).slice(0,limit);
   return {matches,days,requestedDays:parsedDays,budget:budget?Number(budget[1].replace(',','.')):null,calm};
  }
  return {climatePreference,travelMonth,climateMatches,coordinates,day,dateRange,extractDates,today,forecastWindow,tripWeather,normalizePacking,packingItems,clothing,wishlistPlan,readForecast,search};

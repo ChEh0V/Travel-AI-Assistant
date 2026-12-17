@@ -1,0 +1,1041 @@
+[
+  {
+    "id": "rome-0",
+    "city": "rome",
+    "name": "Колизей",
+    "aliases": [
+      "Colosseum",
+      "Колизея",
+      "Колизее",
+      "Colosseo"
+    ],
+    "coordinates": [
+      41.8903,
+      12.4922
+    ],
+    "url": "https://en.wikipedia.org/wiki/Colosseum",
+    "checked_at": "2026-12-17T05:32:17.212155+00:00",
+    "official_url": "https://colosseo.it/orari-e-biglietti/",
+    "ticket_url": "https://ticketing.colosseo.it/en/",
+    "summary": "Амфитеатр Флавиев."
+  },
+  {
+    "id": "rome-1",
+    "city": "rome",
+    "name": "Римский форум",
+    "aliases": [
+      "Roman Forum",
+      "Foro Romano",
+      "Римского форума"
+    ],
+    "coordinates": [
+      41.8922,
+      12.4852
+    ],
+    "url": "https://en.wikipedia.org/wiki/Roman_Forum",
+    "checked_at": "2026-12-17T05:32:18.584516+00:00",
+    "official_url": "https://colosseo.it/orari-e-biglietti/",
+    "ticket_url": "https://ticketing.colosseo.it/en/",
+    "summary": "Археологическая зона Форума и Палатина."
+  },
+  {
+    "id": "rome-2",
+    "city": "rome",
+    "name": "Фонтан Треви",
+    "aliases": [
+      "Trevi Fountain"
+    ],
+    "coordinates": [
+      41.90083,
+      12.48306
+    ],
+    "url": "https://en.wikipedia.org/wiki/Trevi_Fountain",
+    "checked_at": "2026-12-17T05:32:19.926924+00:00",
+    "official_url": "https://www.turismoroma.it/it/luoghi/fontana-di-trevi",
+    "ticket_url": null,
+    "summary": "Условия относятся к зоне у чаши фонтана.",
+    "official_checked_at": "2026-12-17T05:45:59.828656+00:00"
+  },
+  {
+    "id": "rome-3",
+    "city": "rome",
+    "name": "Музеи Ватикана",
+    "aliases": [
+      "Vatican Museums"
+    ],
+    "coordinates": [
+      41.9064,
+      12.4544
+    ],
+    "url": "https://en.wikipedia.org/wiki/Vatican_Museums",
+    "checked_at": "2026-12-17T05:32:21.278444+00:00",
+    "official_url": "https://www.museivaticani.va/content/museivaticani/en/info/orari-musei-vaticani.html",
+    "ticket_url": "https://tickets.museivaticani.va/",
+    "summary": null
+  },
+  {
+    "id": "rome-4",
+    "city": "rome",
+    "name": "Трастевере",
+    "aliases": [
+      "Trastevere"
+    ],
+    "coordinates": [
+      41.887709,
+      12.46438
+    ],
+    "url": "https://en.wikipedia.org/wiki/Trastevere",
+    "checked_at": "2026-12-17T05:32:22.869124+00:00",
+    "official_url": "https://www.turismoroma.it/en/node/48441",
+    "ticket_url": null,
+    "summary": null,
+    "official_checked_at": "2026-12-17T05:45:59.828656+00:00"
+  },
+  {
+    "id": "rome-5",
+    "city": "rome",
+    "name": "Вилла Боргезе",
+    "aliases": [
+      "Villa Borghese gardens"
+    ],
+    "coordinates": [
+      41.91417,
+      12.49222
+    ],
+    "url": "https://en.wikipedia.org/wiki/Villa_Borghese_gardens",
+    "checked_at": "2026-12-17T05:32:24.566939+00:00",
+    "official_url": "https://turismoroma.it/en/places/villa-borghese",
+    "ticket_url": null,
+    "summary": null,
+    "official_checked_at": "2026-12-17T05:45:59.828656+00:00"
+  },
+  {
+    "id": "rome-6",
+    "city": "rome",
+    "name": "Площадь Навона",
+    "aliases": [
+      "Piazza Navona"
+    ],
+    "coordinates": [
+      41.899,
+      12.4731
+    ],
+    "url": "https://en.wikipedia.org/wiki/Piazza_Navona",
+    "checked_at": "2026-12-17T05:32:25.835120+00:00",
+    "official_url": "https://turismoroma.it/en/places/navona-square",
+    "ticket_url": null,
+    "summary": null,
+    "official_checked_at": "2026-12-17T05:45:59.828656+00:00"
+  },
+  {
+    "id": "rome-7",
+    "city": "rome",
+    "name": "Капитолийские музеи",
+    "aliases": [
+      "Capitoline Museums"
+    ],
+    "coordinates": [
+      41.8931,
+      12.4828
+    ],
+    "url": "https://en.wikipedia.org/wiki/Capitoline_Museums",
+    "checked_at": "2026-12-17T05:32:27.254595+00:00",
+    "official_url": "https://www.museicapitolini.org/en/informazioni_pratiche/orari_e_indirizzi",
+    "ticket_url": "https://www.museicapitolini.org/it/infopage/biglietti",
+    "summary": null
+  },
+  {
+    "id": "rome-8",
+    "city": "rome",
+    "name": "Кампо-деи-Фьори",
+    "aliases": [
+      "Campo de' Fiori"
+    ],
+    "coordinates": [
+      41.8957,
+      12.472
+    ],
+    "url": "https://en.wikipedia.org/wiki/Campo_de'_Fiori",
+    "checked_at": "2026-12-17T05:32:28.754588+00:00",
+    "official_url": "https://turismoroma.it/en/places/campo-de%E2%80%99-fiori",
+    "ticket_url": null,
+    "summary": null,
+    "official_checked_at": "2026-12-17T05:45:59.828656+00:00"
+  },
+  {
+    "id": "paris-0",
+    "city": "paris",
+    "name": "Лувр",
+    "aliases": [
+      "Louvre",
+      "Лувра",
+      "Лувре",
+      "Musée du Louvre"
+    ],
+    "coordinates": [
+      48.8611,
+      2.3358
+    ],
+    "url": "https://en.wikipedia.org/wiki/Louvre",
+    "checked_at": "2026-12-17T05:32:31.648665+00:00",
+    "official_url": "https://www.louvre.fr/en/visit/hours-admission",
+    "ticket_url": "https://www.louvre.fr/en/visit/tickets-and-prices",
+    "summary": "Музей в комплексе Лувра."
+  },
+  {
+    "id": "paris-1",
+    "city": "paris",
+    "name": "Сад Тюильри",
+    "aliases": [
+      "Tuileries Garden"
+    ],
+    "coordinates": [
+      48.8639,
+      2.3261
+    ],
+    "url": "https://en.wikipedia.org/wiki/Tuileries_Garden",
+    "checked_at": "2026-12-17T05:32:33.112184+00:00",
+    "official_url": "https://www.louvre.fr/en/visit/hours-admission",
+    "ticket_url": null,
+    "summary": "Сад рядом с Лувром.",
+    "official_checked_at": "2026-12-17T05:45:59.828656+00:00"
+  },
+  {
+    "id": "paris-2",
+    "city": "paris",
+    "name": "Набережные Сены",
+    "aliases": [
+      "Берега Сены"
+    ],
+    "coordinates": [
+      48.8575,
+      2.34167
+    ],
+    "url": "https://en.wikipedia.org/wiki/Pont_Neuf",
+    "checked_at": "2026-12-17T05:32:51.706141+00:00",
+    "official_url": "https://www.paris.fr/pages/les-rives-de-seine-s-offrent-a-vous-21328",
+    "ticket_url": null,
+    "summary": "Ориентир на Сене — мост Пон-Нёф.",
+    "official_checked_at": "2026-12-17T05:45:59.828656+00:00"
+  },
+  {
+    "id": "paris-3",
+    "city": "paris",
+    "name": "Монмартр",
+    "aliases": [
+      "Montmartre"
+    ],
+    "coordinates": [
+      48.88694,
+      2.34111
+    ],
+    "url": "https://en.wikipedia.org/wiki/Montmartre",
+    "checked_at": "2026-12-17T05:32:40.082360+00:00",
+    "official_url": "https://parisjetaime.com/eng/article/montmartre-strolling-and-shopping-a352",
+    "ticket_url": null,
+    "summary": null,
+    "official_checked_at": "2026-12-17T05:45:59.828656+00:00"
+  },
+  {
+    "id": "paris-4",
+    "city": "paris",
+    "name": "Музей Орсе",
+    "aliases": [
+      "Musée d'Orsay",
+      "Орсе",
+      "Орсэ"
+    ],
+    "coordinates": [
+      48.859972,
+      2.326527
+    ],
+    "url": "https://en.wikipedia.org/wiki/Mus%C3%A9e_d'Orsay",
+    "checked_at": "2026-12-17T05:32:43.069792+00:00",
+    "official_url": "https://www.musee-orsay.fr/en/visit",
+    "ticket_url": "https://billetterie.musee-orsay.fr/",
+    "summary": null
+  },
+  {
+    "id": "paris-5",
+    "city": "paris",
+    "name": "Люксембургский сад",
+    "aliases": [
+      "Jardin du Luxembourg"
+    ],
+    "coordinates": [
+      48.84694,
+      2.33722
+    ],
+    "url": "https://en.wikipedia.org/wiki/Jardin_du_Luxembourg",
+    "checked_at": "2026-12-17T05:32:44.393506+00:00",
+    "official_url": "https://jardin.senat.fr/infos-pratiques/horaires-douverture.html",
+    "ticket_url": null,
+    "summary": null,
+    "official_checked_at": "2026-12-17T05:45:59.828656+00:00"
+  },
+  {
+    "id": "paris-6",
+    "city": "paris",
+    "name": "Латинский квартал",
+    "aliases": [
+      "Latin Quarter, Paris"
+    ],
+    "coordinates": [
+      48.85,
+      2.3425
+    ],
+    "url": "https://en.wikipedia.org/wiki/Latin_Quarter,_Paris",
+    "checked_at": "2026-12-17T05:32:45.701313+00:00",
+    "official_url": "https://parisjetaime.com/transport/quartier-latin-p1913",
+    "ticket_url": null,
+    "summary": null,
+    "official_checked_at": "2026-12-17T05:45:59.828656+00:00"
+  },
+  {
+    "id": "paris-7",
+    "city": "paris",
+    "name": "Улица Монторгёй",
+    "aliases": [
+      "Rue Montorgueil"
+    ],
+    "coordinates": [
+      48.8649444,
+      2.3468611
+    ],
+    "url": "https://en.wikipedia.org/wiki/Rue_Montorgueil",
+    "checked_at": "2026-12-17T05:32:47.140919+00:00",
+    "official_url": "https://parisjetaime.com/transport/quartier-montorgueil-p1906",
+    "ticket_url": null,
+    "summary": null,
+    "official_checked_at": "2026-12-17T05:45:59.828656+00:00"
+  },
+  {
+    "id": "paris-8",
+    "city": "paris",
+    "name": "Центр Помпиду снаружи",
+    "aliases": [
+      "Centre Pompidou"
+    ],
+    "coordinates": [
+      48.860642,
+      2.352245
+    ],
+    "url": "https://en.wikipedia.org/wiki/Centre_Pompidou",
+    "checked_at": "2026-12-17T05:32:48.752019+00:00",
+    "official_url": "https://www.centrepompidou.fr/en/",
+    "ticket_url": null,
+    "summary": null,
+    "official_checked_at": "2026-12-17T05:45:59.828656+00:00"
+  },
+  {
+    "id": "paris-9",
+    "city": "paris",
+    "name": "Круиз по Сене",
+    "aliases": [],
+    "coordinates": [
+      48.8575,
+      2.34167
+    ],
+    "url": "https://en.wikipedia.org/wiki/Pont_Neuf",
+    "checked_at": "2026-12-17T05:32:51.706141+00:00",
+    "official_url": "https://www.vedettesdupontneuf.com/cruises/",
+    "ticket_url": "https://www.vedettesdupontneuf.com/cruises/",
+    "summary": "Ориентир для круиза — мост Пон-Нёф."
+  },
+  {
+    "id": "barcelona-0",
+    "city": "barcelona",
+    "name": "Саграда-Фамилия",
+    "aliases": [
+      "Sagrada Família",
+      "Саграда Фамилиа",
+      "Саграда Фамилья",
+      "Саграды Фамилии"
+    ],
+    "coordinates": [
+      41.40369,
+      2.17433
+    ],
+    "url": "https://en.wikipedia.org/wiki/Sagrada_Fam%C3%ADlia",
+    "checked_at": "2026-12-17T05:32:53.396365+00:00",
+    "official_url": "https://sagradafamilia.org/en/schedules-how-to-get",
+    "ticket_url": "https://sagradafamilia.org/en/tickets",
+    "summary": "Базилика, вход с Carrer de la Marina."
+  },
+  {
+    "id": "barcelona-1",
+    "city": "barcelona",
+    "name": "Готический квартал",
+    "aliases": [
+      "Gothic Quarter, Barcelona"
+    ],
+    "coordinates": [
+      41.38278,
+      2.17694
+    ],
+    "url": "https://en.wikipedia.org/wiki/Gothic_Quarter,_Barcelona",
+    "checked_at": "2026-12-17T05:32:54.814963+00:00",
+    "official_url": "https://bid.barcelonaturisme.com/wv3/en/page/1052/gothic-quarter.html",
+    "ticket_url": null,
+    "summary": null,
+    "official_checked_at": "2026-12-17T05:45:59.828656+00:00"
+  },
+  {
+    "id": "barcelona-2",
+    "city": "barcelona",
+    "name": "Набережная Барселонеты",
+    "aliases": [
+      "La Barceloneta, Barcelona"
+    ],
+    "coordinates": [
+      41.38083,
+      2.19375
+    ],
+    "url": "https://mapcarta.com/es/25260254",
+    "checked_at": "2026-12-17T05:41:37.535109+00:00",
+    "official_url": "https://www.barcelona.cat/en/what-to-do-in-bcn/bathing-and-beaches/barceloneta-beach",
+    "ticket_url": null,
+    "summary": null,
+    "official_checked_at": "2026-12-17T05:45:59.828656+00:00"
+  },
+  {
+    "id": "barcelona-3",
+    "city": "barcelona",
+    "name": "Музей Пикассо",
+    "aliases": [
+      "Музеем Пикассо",
+      "Музея Пикассо",
+      "Museu Picasso",
+      "Museu Picasso de Barcelona"
+    ],
+    "coordinates": [
+      41.385216,
+      2.180893
+    ],
+    "url": "https://en.wikipedia.org/wiki/Museu_Picasso",
+    "checked_at": "2026-12-17T05:32:58.102918+00:00",
+    "official_url": "https://museupicassobcn.cat/en/plan-your-visit/buy-tickets-and-opening-hours",
+    "ticket_url": "https://museupicassobcn.cat/en/plan-your-visit/buy-tickets-and-opening-hours",
+    "summary": null
+  },
+  {
+    "id": "barcelona-4",
+    "city": "barcelona",
+    "name": "Рынок Санта-Катерина",
+    "aliases": [
+      "Santa Caterina Market"
+    ],
+    "coordinates": [
+      41.38618,
+      2.17834
+    ],
+    "url": "https://ca.wikipedia.org/wiki/Mercat_de_Santa_Caterina",
+    "checked_at": "2026-12-17T05:40:19.198502+00:00",
+    "official_url": "https://guia.barcelona.cat/detall/mercat-de-santa-caterina_92086009448.html",
+    "ticket_url": null,
+    "summary": null,
+    "official_checked_at": "2026-12-17T05:45:59.828656+00:00"
+  },
+  {
+    "id": "barcelona-5",
+    "city": "barcelona",
+    "name": "Монжуик",
+    "aliases": [
+      "Montjuïc"
+    ],
+    "coordinates": [
+      41.36417,
+      2.16083
+    ],
+    "url": "https://en.wikipedia.org/wiki/Montju%C3%AFc",
+    "checked_at": "2026-12-17T05:33:02.136379+00:00",
+    "official_url": "https://www.barcelona.cat/ca/que-pots-fer-a-bcn/parc-montjuic",
+    "ticket_url": null,
+    "summary": null,
+    "official_checked_at": "2026-12-17T05:45:59.828656+00:00"
+  },
+  {
+    "id": "barcelona-6",
+    "city": "barcelona",
+    "name": "Пасео-де-Грасиа",
+    "aliases": [
+      "Passeig de Gràcia"
+    ],
+    "coordinates": [
+      41.39278,
+      2.16361
+    ],
+    "url": "https://en.wikipedia.org/wiki/Passeig_de_Gr%C3%A0cia",
+    "checked_at": "2026-12-17T05:33:04.021376+00:00",
+    "official_url": "https://bid.barcelonaturisme.com/wv3/ca/page/1239/passeig-de-gracia.html",
+    "ticket_url": null,
+    "summary": null,
+    "official_checked_at": "2026-12-17T05:45:59.828656+00:00"
+  },
+  {
+    "id": "barcelona-7",
+    "city": "barcelona",
+    "name": "Парк Гуэль",
+    "aliases": [
+      "Park Güell"
+    ],
+    "coordinates": [
+      41.41361,
+      2.15278
+    ],
+    "url": "https://en.wikipedia.org/wiki/Park_G%C3%BCell",
+    "checked_at": "2026-12-17T05:33:06.672568+00:00",
+    "official_url": "https://parkguell.barcelona/en/planning-your-visit/prices-and-times",
+    "ticket_url": "https://parkguell.barcelona/en/buy-tickets",
+    "summary": "Посещение туристической зоны привязано ко времени билета.",
+    "official_checked_at": "2026-12-17T05:45:59.828656+00:00"
+  },
+  {
+    "id": "barcelona-8",
+    "city": "barcelona",
+    "name": "Парк Сьютаделья",
+    "aliases": [
+      "Parc de la Ciutadella"
+    ],
+    "coordinates": [
+      41.38806,
+      2.1875
+    ],
+    "url": "https://en.wikipedia.org/wiki/Parc_de_la_Ciutadella",
+    "checked_at": "2026-12-17T05:33:08.073443+00:00",
+    "official_url": "https://guia.barcelona.cat/detall/parc-de-la-ciutadella_92086011921.html",
+    "ticket_url": null,
+    "summary": null,
+    "official_checked_at": "2026-12-17T05:45:59.828656+00:00"
+  },
+  {
+    "id": "prague-0",
+    "city": "prague",
+    "name": "Карлов мост",
+    "aliases": [
+      "Charles Bridge",
+      "Karlův most",
+      "Карлова моста"
+    ],
+    "coordinates": [
+      50.08639,
+      14.41194
+    ],
+    "url": "https://en.wikipedia.org/wiki/Charles_Bridge",
+    "checked_at": "2026-12-17T05:33:09.421849+00:00",
+    "official_url": "https://prague.eu/en/objevujte/charles-bridge-karluv-most",
+    "ticket_url": null,
+    "summary": null,
+    "official_checked_at": "2026-12-17T05:45:59.828656+00:00"
+  },
+  {
+    "id": "prague-1",
+    "city": "prague",
+    "name": "Староместская площадь",
+    "aliases": [
+      "Old Town Square"
+    ],
+    "coordinates": [
+      50.0875,
+      14.4214
+    ],
+    "url": "https://en.wikipedia.org/wiki/Old_Town_Square",
+    "checked_at": "2026-12-17T05:33:11.104902+00:00",
+    "official_url": "https://prague.eu/en/objevujte/old-town-square-staromestske-namesti",
+    "ticket_url": null,
+    "summary": null,
+    "official_checked_at": "2026-12-17T05:45:59.828656+00:00"
+  },
+  {
+    "id": "prague-2",
+    "city": "prague",
+    "name": "Кампа",
+    "aliases": [
+      "Kampa Island"
+    ],
+    "coordinates": [
+      50.085,
+      14.40833
+    ],
+    "url": "https://en.wikipedia.org/wiki/Kampa_Island",
+    "checked_at": "2026-12-17T05:33:12.522595+00:00",
+    "official_url": "https://prague.eu/en/objevujte/kampa/",
+    "ticket_url": null,
+    "summary": null,
+    "official_checked_at": "2026-12-17T05:45:59.828656+00:00"
+  },
+  {
+    "id": "prague-3",
+    "city": "prague",
+    "name": "Пражский Град",
+    "aliases": [
+      "Prague Castle",
+      "Pražský hrad",
+      "Пражского града",
+      "Пражском граде"
+    ],
+    "coordinates": [
+      50.09,
+      14.4
+    ],
+    "url": "https://en.wikipedia.org/wiki/Prague_Castle",
+    "checked_at": "2026-12-17T05:33:13.859773+00:00",
+    "official_url": "https://www.hrad.cz/en/prague-castle-for-visitors/opening-hours",
+    "ticket_url": "https://www.hrad.cz/en/prague-castle-for-visitors/tickets",
+    "summary": "Территория комплекса. У собора и зданий отдельные часы."
+  },
+  {
+    "id": "prague-4",
+    "city": "prague",
+    "name": "Национальная галерея",
+    "aliases": [
+      "National Gallery Prague"
+    ],
+    "coordinates": null,
+    "url": null,
+    "checked_at": null,
+    "official_url": "https://www.ngprague.cz/en/about/page/opening-hours-during-holidays-in-2026",
+    "ticket_url": "https://www.ngprague.cz/en/about/admission/",
+    "summary": "Уточните здание галереи перед поездкой."
+  },
+  {
+    "id": "prague-5",
+    "city": "prague",
+    "name": "Летенские сады",
+    "aliases": [
+      "Letná Park"
+    ],
+    "coordinates": [
+      50.0937361,
+      14.4125333
+    ],
+    "url": "https://en.wikipedia.org/wiki/Letn%C3%A1_Park",
+    "checked_at": "2026-12-17T05:33:16.773030+00:00",
+    "official_url": "https://prague.eu/en/objevujte/letna-parks-letenske-sady/",
+    "ticket_url": null,
+    "summary": null,
+    "official_checked_at": "2026-12-17T05:45:59.828656+00:00"
+  },
+  {
+    "id": "prague-6",
+    "city": "prague",
+    "name": "Мала-Страна",
+    "aliases": [
+      "Malá Strana"
+    ],
+    "coordinates": [
+      50.08806,
+      14.40389
+    ],
+    "url": "https://en.wikipedia.org/wiki/Mal%C3%A1_Strana",
+    "checked_at": "2026-12-17T05:33:18.603441+00:00",
+    "official_url": "https://prague.eu/en/the-lesser-town-without-barriers/",
+    "ticket_url": null,
+    "summary": null,
+    "official_checked_at": "2026-12-17T05:45:59.828656+00:00"
+  },
+  {
+    "id": "prague-7",
+    "city": "prague",
+    "name": "Винограды",
+    "aliases": [
+      "Vinohrady"
+    ],
+    "coordinates": [
+      50.07556,
+      14.44583
+    ],
+    "url": "https://en.wikipedia.org/wiki/Vinohrady",
+    "checked_at": "2026-12-17T05:33:19.936311+00:00",
+    "official_url": "https://prague.eu/en/vinohrady-and-vrsovice-la-dolce-vita",
+    "ticket_url": null,
+    "summary": null,
+    "official_checked_at": "2026-12-17T05:45:59.828656+00:00"
+  },
+  {
+    "id": "prague-8",
+    "city": "prague",
+    "name": "Вышеград",
+    "aliases": [
+      "Vyšehrad"
+    ],
+    "coordinates": [
+      50.06417,
+      14.41944
+    ],
+    "url": "https://en.wikipedia.org/wiki/Vy%C5%A1ehrad",
+    "checked_at": "2026-12-17T05:33:21.275547+00:00",
+    "official_url": "https://prague.eu/en/objevujte/vysehrad/",
+    "ticket_url": null,
+    "summary": "Для открытой территории и выставочных залов действуют разные условия.",
+    "official_checked_at": "2026-12-17T05:45:59.828656+00:00"
+  },
+  {
+    "id": "prague-9",
+    "city": "prague",
+    "name": "Круиз по Влтаве",
+    "aliases": [],
+    "coordinates": [
+      50.09253,
+      14.41786
+    ],
+    "url": "https://mapcarta.com/N4383321795",
+    "checked_at": "2026-12-17T05:41:37.535109+00:00",
+    "official_url": "https://www.prague-boats.cz/one-hour-river-cruise",
+    "ticket_url": "https://www.prague-boats.cz/one-hour-river-cruise",
+    "summary": "Ориентир — касса Prague Boats."
+  },
+  {
+    "id": "vienna-0",
+    "city": "vienna",
+    "name": "Собор Святого Стефана снаружи",
+    "aliases": [
+      "St. Stephen's Cathedral, Vienna",
+      "Stephansdom",
+      "Собор Святого Стефана"
+    ],
+    "coordinates": [
+      48.2085,
+      16.373
+    ],
+    "url": "https://en.wikipedia.org/wiki/St._Stephen's_Cathedral,_Vienna",
+    "checked_at": "2026-12-17T05:33:24.341927+00:00",
+    "official_url": "https://www.wien.info/en/see-do/sights-from-a-to-z/st-stephens-cathedral-359690",
+    "ticket_url": null,
+    "summary": null,
+    "official_checked_at": "2026-12-17T05:45:59.828656+00:00"
+  },
+  {
+    "id": "vienna-1",
+    "city": "vienna",
+    "name": "Музей истории искусств",
+    "aliases": [
+      "Kunsthistorisches Museum",
+      "KHM",
+      "Музея истории искусств"
+    ],
+    "coordinates": [
+      48.203881,
+      16.3616
+    ],
+    "url": "https://en.wikipedia.org/wiki/Kunsthistorisches_Museum",
+    "checked_at": "2026-12-17T05:33:27.497082+00:00",
+    "official_url": "https://www.khm.at/en/",
+    "ticket_url": "https://shop.khm.at/en/tickets/kunsthistorisches-museum-200000000001005-T001-02",
+    "summary": null,
+    "official_checked_at": "2026-12-17T05:45:59.828656+00:00"
+  },
+  {
+    "id": "vienna-2",
+    "city": "vienna",
+    "name": "Штадтпарк",
+    "aliases": [
+      "Stadtpark, Vienna"
+    ],
+    "coordinates": [
+      48.20472,
+      16.38056
+    ],
+    "url": "https://en.wikipedia.org/wiki/Stadtpark,_Vienna",
+    "checked_at": "2026-12-17T05:33:29.058907+00:00",
+    "official_url": "https://www.wien.info/de/lebenswertes-wien/parks-gruenflaechen/stadtpark-955832",
+    "ticket_url": null,
+    "summary": null
+  },
+  {
+    "id": "vienna-3",
+    "city": "vienna",
+    "name": "Бельведер",
+    "aliases": [
+      "Belvedere, Vienna",
+      "Бельведера",
+      "Бельведере",
+      "Бельведеру",
+      "Belvedere",
+      "Оберес Бельведер",
+      "Верхний Бельведер",
+      "Oberes Belvedere",
+      "Бельведером"
+    ],
+    "coordinates": [
+      48.19417,
+      16.38028
+    ],
+    "url": "https://en.wikipedia.org/wiki/Belvedere,_Vienna",
+    "checked_at": "2026-12-17T05:33:30.404672+00:00",
+    "official_url": "https://www.belvedere.at/en/visit",
+    "ticket_url": "https://www.belvedere.at/en/visit",
+    "summary": "Верхний Бельведер."
+  },
+  {
+    "id": "vienna-4",
+    "city": "vienna",
+    "name": "Нашмаркт",
+    "aliases": [
+      "Naschmarkt"
+    ],
+    "coordinates": [
+      48.19889,
+      16.36361
+    ],
+    "url": "https://en.wikipedia.org/wiki/Naschmarkt",
+    "checked_at": "2026-12-17T05:33:31.794286+00:00",
+    "official_url": "https://www.wien.gv.at/freizeit/naschmarkt",
+    "ticket_url": null,
+    "summary": "У торговых рядов и ресторанов разные графики.",
+    "official_checked_at": "2026-12-17T05:45:59.828656+00:00"
+  },
+  {
+    "id": "vienna-5",
+    "city": "vienna",
+    "name": "Рингштрассе",
+    "aliases": [
+      "Vienna Ring Road"
+    ],
+    "coordinates": [
+      48.20493,
+      16.36244
+    ],
+    "url": "https://mapcarta.com/28709084",
+    "checked_at": "2026-12-17T05:41:37.535109+00:00",
+    "official_url": "https://www.wien.info/en/art-culture/ringstrasse",
+    "ticket_url": null,
+    "summary": null,
+    "official_checked_at": "2026-12-17T05:45:59.828656+00:00"
+  },
+  {
+    "id": "vienna-6",
+    "city": "vienna",
+    "name": "Фольксгартен",
+    "aliases": [
+      "Volksgarten, Vienna"
+    ],
+    "coordinates": [
+      48.2080555556,
+      16.3611111111
+    ],
+    "url": "https://en.wikipedia.org/wiki/Volksgarten,_Vienna",
+    "checked_at": "2026-12-17T05:33:35.584495+00:00",
+    "official_url": "https://www.wien.gv.at/freizeit/parks-1010",
+    "ticket_url": null,
+    "summary": null,
+    "official_checked_at": "2026-12-17T05:45:59.828656+00:00"
+  },
+  {
+    "id": "vienna-7",
+    "city": "vienna",
+    "name": "Музейный квартал",
+    "aliases": [
+      "MuseumsQuartier"
+    ],
+    "coordinates": [
+      48.20333,
+      16.35889
+    ],
+    "url": "https://en.wikipedia.org/wiki/MuseumsQuartier",
+    "checked_at": "2026-12-17T05:33:36.934946+00:00",
+    "official_url": "https://www.mqw.at/en/visit/opening-hours/",
+    "ticket_url": null,
+    "summary": null
+  },
+  {
+    "id": "vienna-8",
+    "city": "vienna",
+    "name": "Дунайский канал",
+    "aliases": [
+      "Donaukanal"
+    ],
+    "coordinates": [
+      48.21306,
+      16.37528
+    ],
+    "url": "https://en.wikipedia.org/wiki/Donaukanal",
+    "checked_at": "2026-12-17T05:33:38.272680+00:00",
+    "official_url": "https://www.wien.info/en/livable-vienna/water-in-vienna/relaxing-on-the-danube-356414?pp=0",
+    "ticket_url": null,
+    "summary": null,
+    "official_checked_at": "2026-12-17T05:45:59.828656+00:00"
+  },
+  {
+    "id": "lisbon-0",
+    "city": "lisbon",
+    "name": "Алфама",
+    "aliases": [
+      "Alfama"
+    ],
+    "coordinates": [
+      38.71177,
+      -9.12838
+    ],
+    "url": "https://mapcarta.com/Lisbon/Alfama",
+    "checked_at": "2026-12-17T05:41:37.535109+00:00",
+    "official_url": "https://www.visitlisboa.com/en/places/alfama",
+    "ticket_url": null,
+    "summary": null,
+    "official_checked_at": "2026-12-17T05:45:59.828656+00:00"
+  },
+  {
+    "id": "lisbon-1",
+    "city": "lisbon",
+    "name": "Площадь Коммерции",
+    "aliases": [
+      "Praça do Comércio"
+    ],
+    "coordinates": [
+      38.7075,
+      -9.13639
+    ],
+    "url": "https://en.wikipedia.org/wiki/Pra%C3%A7a_do_Com%C3%A9rcio",
+    "checked_at": "2026-12-17T05:33:41.053449+00:00",
+    "official_url": "https://www.visitlisboa.com/en/places/praca-do-comercio-terreiro-do-paco",
+    "ticket_url": null,
+    "summary": null,
+    "official_checked_at": "2026-12-17T05:45:59.828656+00:00"
+  },
+  {
+    "id": "lisbon-2",
+    "city": "lisbon",
+    "name": "Набережная Тежу",
+    "aliases": [
+      "Берег Тежу"
+    ],
+    "coordinates": [
+      38.70507,
+      -9.14236
+    ],
+    "url": "https://mapcarta.com/W705748790",
+    "checked_at": "2026-12-17T05:41:37.535109+00:00",
+    "official_url": "https://www.visitlisboa.com/en/places/ribeira-das-naus",
+    "ticket_url": null,
+    "summary": "Ориентир — причал Cais da Ribeira das Naus.",
+    "official_checked_at": "2026-12-17T05:45:59.828656+00:00"
+  },
+  {
+    "id": "lisbon-3",
+    "city": "lisbon",
+    "name": "Музей азулежу",
+    "aliases": [
+      "National Azulejo Museum"
+    ],
+    "coordinates": [
+      38.72444,
+      -9.11389
+    ],
+    "url": "https://en.wikipedia.org/wiki/National_Azulejo_Museum",
+    "checked_at": "2026-12-17T05:33:43.961013+00:00",
+    "official_url": "https://www.visitlisboa.com/en/places/national-tile-museum",
+    "ticket_url": null,
+    "summary": null,
+    "official_checked_at": "2026-12-17T05:45:59.828656+00:00"
+  },
+  {
+    "id": "lisbon-4",
+    "city": "lisbon",
+    "name": "Шиаду",
+    "aliases": [
+      "Chiado"
+    ],
+    "coordinates": [
+      38.71056,
+      -9.14222
+    ],
+    "url": "https://en.wikipedia.org/wiki/Chiado",
+    "checked_at": "2026-12-17T05:33:45.495959+00:00",
+    "official_url": "https://www.visitlisboa.com/en/places/chiado-41699ec3-eda7-414e-a9c1-e985f2f0efb7",
+    "ticket_url": null,
+    "summary": null,
+    "official_checked_at": "2026-12-17T05:45:59.828656+00:00"
+  },
+  {
+    "id": "lisbon-5",
+    "city": "lisbon",
+    "name": "Сад Эштрела",
+    "aliases": [
+      "Estrela Garden"
+    ],
+    "coordinates": [
+      38.71463,
+      -9.15905
+    ],
+    "url": "https://mapcarta.com/26206010",
+    "checked_at": "2026-12-17T05:41:37.535109+00:00",
+    "official_url": "https://www.visitlisboa.com/en/places/jardim-da-estrela",
+    "ticket_url": null,
+    "summary": null,
+    "official_checked_at": "2026-12-17T05:45:59.828656+00:00"
+  },
+  {
+    "id": "lisbon-6",
+    "city": "lisbon",
+    "name": "Белен",
+    "aliases": [
+      "Belém, Lisbon"
+    ],
+    "coordinates": [
+      38.699,
+      -9.209
+    ],
+    "url": "https://en.wikipedia.org/wiki/Bel%C3%A9m,_Lisbon",
+    "checked_at": "2026-12-17T05:33:49.121289+00:00",
+    "official_url": "https://www.visitlisboa.com/en/regions/belem?hl=en",
+    "ticket_url": null,
+    "summary": null,
+    "official_checked_at": "2026-12-17T05:45:59.828656+00:00"
+  },
+  {
+    "id": "lisbon-7",
+    "city": "lisbon",
+    "name": "Музей Галуста Гюльбенкяна",
+    "aliases": [
+      "Calouste Gulbenkian Museum",
+      "Музей Гульбенкяна",
+      "Museu Calouste Gulbenkian",
+      "Гюльбенкяна",
+      "Museu Calouste Gulbenkian Lisboa"
+    ],
+    "coordinates": [
+      38.736666666667,
+      -9.1541666666667
+    ],
+    "url": "https://en.wikipedia.org/wiki/Calouste_Gulbenkian_Museum",
+    "checked_at": "2026-12-17T05:33:51.318888+00:00",
+    "official_url": "https://gulbenkian.pt/en/useful-information/opening-hours/",
+    "ticket_url": "https://gulbenkian.pt/en/useful-information/tickets/",
+    "summary": "Музей коллекции Галуста Гюльбенкяна."
+  },
+  {
+    "id": "lisbon-8",
+    "city": "lisbon",
+    "name": "Граса",
+    "aliases": [
+      "Graça, Lisbon"
+    ],
+    "coordinates": [
+      38.71827,
+      -9.12949
+    ],
+    "url": "https://mapcarta.com/26206012",
+    "checked_at": "2026-12-17T05:41:37.535109+00:00",
+    "official_url": "https://www.visitlisboa.com/en/places/graca",
+    "ticket_url": null,
+    "summary": null,
+    "official_checked_at": "2026-12-17T05:45:59.828656+00:00"
+  },
+  {
+    "id": "lisbon-9",
+    "city": "lisbon",
+    "name": "Тур на амфибии HIPPOtrip",
+    "aliases": [
+      "HIPPOtrip"
+    ],
+    "coordinates": [
+      38.69893,
+      -9.17635
+    ],
+    "url": "https://mapcarta.com/W1144457217",
+    "checked_at": "2026-12-17T05:41:37.535109+00:00",
+    "official_url": "https://www.hippotrip.com/en/tickets/",
+    "ticket_url": "https://www.hippotrip.com/en/tickets/",
+    "summary": "Офис HIPPOtrip в Doca de Santo Amaro."
+  }
+]

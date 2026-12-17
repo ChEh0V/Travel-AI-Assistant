@@ -10,7 +10,13 @@
     "source_id": "7-portes",
     "url": "https://7portes.com/en/7-portes-restaurant/restaurant/",
     "credit": "Официальный сайт 7 Portes",
-    "checked": "2026-11-27"
+    "checked": "2026-11-27",
+    "coordinates": [
+      41.3821314,
+      2.1832806
+    ],
+    "geo_url": "https://www.barcelonabusturistic.cat/es/restaurante-7-portes",
+    "geo_checked": "2026-12-17T05:38:36.887226+00:00"
   },
   {
     "id": "V02",
@@ -23,6 +29,12 @@
     "source_id": "can-culleretes",
     "url": "https://ajuntament.barcelona.cat/comerc/sites/default/files/2024-06/guia-2024-premis-restauracio-barcelona.pdf",
     "credit": "Гастрономический справочник Барселоны",
-    "checked": "2026-11-27"
+    "checked": "2026-11-27",
+    "coordinates": [
+      41.3811545,
+      2.1744871
+    ],
+    "geo_url": "https://www.barcelonabusturistic.cat/es/can-culleretes",
+    "geo_checked": "2026-12-17T05:38:36.887226+00:00"
   }
 ]

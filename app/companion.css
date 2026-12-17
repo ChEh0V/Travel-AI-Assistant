@@ -98,3 +98,14 @@ html .logo { align-items:center; gap:10px; }
 .delete-dialog-actions { display:flex; justify-content:flex-end; gap:12px; margin-top:26px; }
 .danger-action { font:inherit; font-size:14px; border:1px solid #bd3e64; border-radius:11px; padding:12px 19px; color:white; background:#bd3e64; cursor:pointer; }
 .danger-action:hover { background:#a72e52; }
+
+.recommendations { display:grid; gap:12px; margin-block:16px; }
+.recommendation { border:1px solid var(--line); background:var(--surface, #fff); border-radius:14px; padding:16px; overflow-wrap:anywhere; }
+.recommendation h3 { margin:0 0 6px; font-size:1.04em; }
+.recommendation p { margin:4px 0; }
+.recommendation-status { font-weight:650; }
+.recommendation-links { display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; margin-block:8px; }
+.recommendation details { margin-block:8px; }
+.recommendation details summary { cursor:pointer; }
+.recommendation details a { display:block; margin-inline-start:16px; }
+.recommendation :focus-visible, #recommendation-days :focus-visible { outline:2px solid currentColor; outline-offset:3px; }

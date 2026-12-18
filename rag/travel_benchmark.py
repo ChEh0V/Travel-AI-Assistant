@@ -60,7 +60,7 @@ def run(llm=False):
         metrics = {key: round(mean(row[key] for row in rows if key in row), 4)
                    for key in ("recall_at_5", "rr", "correct", "sourced", "rejected")}
         metrics["mrr"] = metrics.pop("rr")
-        generated = [r for r in rows if r["mode"] in ("llm", "extractive-fallback")]
+        generated = [r for r in rows if r["mode"] in ("llm", "llm-extractive", "extractive-fallback")]
         metrics["fallback_rate"] = mean(r["mode"] == "extractive-fallback" for r in generated) if generated else None
         report[name] = dict(metrics=metrics, cases=rows)
     return report

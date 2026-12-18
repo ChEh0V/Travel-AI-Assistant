@@ -142,13 +142,14 @@ def nearby(index, anchor, text, day, now):
     for item in index.venues.values():
         if item["code"] != anchor["city"] or item["category"] not in ("restaurant", "cafe"):
             continue
-        if category and item["category"] != category or not item.get("coordinates"):
+        on_site = item.get("complex_id") == anchor["id"]
+        if (category and item["category"] != category) or (not on_site and not item.get("coordinates")):
             continue
         if (now.date() - date.fromisoformat(item["checked"][:10])).days > 180:
             continue
         if wanted and not wanted.intersection(item.get("cuisine", "").split(";")):
             continue
-        metres = distance(anchor["coordinates"], item["coordinates"])
+        metres = -1 if on_site else distance(anchor["coordinates"], item["coordinates"])
         if metres <= 2500:
             candidates.append((metres, item["id"], item))
     cards = []
@@ -158,14 +159,14 @@ def nearby(index, anchor, text, day, now):
         if name.casefold() in seen:
             continue
         seen.add(name.casefold())
-        lat, lon = item["coordinates"]
+        lat, lon = item.get("coordinates") or (None, None)
         sources = [dict(id=key, title=name, url=item["url"], checked_at=item.get("checked"))]
         if item.get("geo_url"):
             sources.append(dict(id="geo-" + key, title=name, url=item["geo_url"], checked_at=item["geo_checked"]))
         label = "Кафе" if item["category"] == "cafe" else "Ресторан"
         cards.append(dict(id=key, city=anchor["city"], name=name, kind="restaurant",
-                          summary=f"{label}, {metres} м по прямой от точки «{anchor['name']}».",
-                          distance_m=metres, lat=lat, lon=lon, address=item.get("address") or None,
+                          summary=f"{label} на территории фонда Галуста Гюльбенкяна." if metres < 0 else f"{label}, {metres} м по прямой от точки «{anchor['name']}».",
+                          distance_m=None if metres < 0 else metres, lat=lat, lon=lon, address=item.get("address") or None,
                           official_url=item["url"] if item.get("credit", "").startswith("Официальный") else None,
                           ticket_url=None, sources=sources, visit=visit(None, day, None, {})))
     return cards

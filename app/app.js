@@ -83,7 +83,7 @@ async function verifyDatedPlan(){
  const stop=verifiedStops[state.city];
  const people=ticketParty();
  const interests=TravelTools.interests(state.preferences,state.interests);
- if(!stop||!people||interests.includes('free'))return;
+ if(!stop||!people||state.freeOnly||interests.includes('free'))return;
  const wishes=state.plan.map((day,index)=>{
   const date=routeDayKey(index);
   const slot=day.findLastIndex(place=>!place.pinned);
@@ -328,9 +328,9 @@ function addTicketStops({walksOnly=false}={}){
 function rebuild(previous=state.plan){
  state.ticketCheck=null;
  const interests=TravelTools.interests(state.preferences,state.interests);
- state.plan=createPlan(state.city,state.days,state.pace,interests,previous);
+ state.plan=state.avoidMuseums||state.freeOnly?constrainedPlan(state,previous,interests):createPlan(state.city,state.days,state.pace,interests,previous);
  if(requiresVerifiedTickets(state))state.plan=datedPlanBase(state);
- else if(!interests.includes('free'))addTicketStops({walksOnly:state.avoidMuseums===true});
+ else if(!state.freeOnly&&!interests.includes('free'))addTicketStops({walksOnly:state.avoidMuseums===true});
  state.day=Math.min(state.day,state.days-1);
  renderRoute();
 }
@@ -398,6 +398,31 @@ async function ask(text,{settings=false,command=false}={}){text=text.trim();if(!
   }
  }
  const trip=state;readingChat=!settings&&!command;state.messages.push({role:'user',content:typedText});if(!settings)$('input').value='';renderChat();setBusy(true);const typing=messageElement({role:'assistant',content:'Готовлю ответ…'});typing.classList.add('typing');$('chat').append(typing);$('chat').scrollTop=$('chat').scrollHeight;try{
+ if(!settings){
+  if(/что (?:мне )?(?:взять|брать) с собой|список вещей|что положить в (?:рюкзак|чемодан)/i.test(text)){
+   if(!state.plan.length){await handleDestinationRequest(text,'packing');return;}
+   const items=Companion.packingItems({...state.packing,weather:Companion.tripWeather(state)},state.preferences?.company);
+   state.messages.push({role:'assistant',content:'Список для поездки:\n'+items.map(item=>'• '+item.label).join('\n'),kind:'packing'});
+   return;
+  }
+  if(/(?:хочу|еду|лечу|поеду|собираюсь) в [а-яё-]+ на (?:\d+|один|два|три) (?:дн|ден)/i.test(text)&&
+     !Object.values(DESTINATIONS).some(d=>d.keys.some(key=>text.toLowerCase().includes(key)))){
+   state.messages.push({role:'assistant',content:'Для этого города пока доступен только путеводитель. Маршрут по дням можно составить для следующих городов: '+Object.values(DESTINATIONS).map(d=>d.name).join(', ')+'.'});
+   return;
+  }
+  const edit=routeEdit(text,trip);
+  if(edit){
+   readingChat=false;
+   const reply=await applyRouteEdit(edit,text);
+   if(state===trip)state.messages.push(tripPlanMessage(reply));
+   return;
+  }
+  if(/hippo\s*trip|хиппотрип|амфиби[ияю]|лувр.*(?:цен|стои|билет|вход)|(?:цен|стои|билет|вход).*лувр/i.test(text)){
+   const answer=await requestChat(state.messages,state);
+   if(state===trip)state.messages.push({role:'assistant',content:answer.reply,sources:answer.sources,places:answer.places});
+   return;
+  }
+ }
  if(!settings&&!command){
   const context={...state,city:state.plan.length?state.city:''};
   const turn=await requestChat(state.messages,context,undefined,'/api/intent');
@@ -435,6 +460,9 @@ async function ask(text,{settings=false,command=false}={}){text=text.trim();if(!
     ?await getReply(standalone,context)
     :await requestChat(standalone,context);
    if(state!==trip)return;
+   if(!state.plan.length&&answer.places?.length&&answer.places.every(place=>place.city===answer.places[0].city)&&Object.hasOwn(DESTINATIONS,answer.places[0].city)){
+    state.city=answer.places[0].city;
+   }
    state.messages.push({role:'assistant',content:answer.reply,sources:answer.sources,places:answer.places,ticketLookup:answer.ticketLookup,city:answer.city||state.city});
    return;
   }
@@ -443,15 +471,17 @@ async function ask(text,{settings=false,command=false}={}){text=text.trim();if(!
  const sharedDates=(isEventRequest(state.messages)||barcelonaTicketQuestion(text).length)?null:Companion.extractDates(text,state.days);if(sharedDates)applyTripDates(sharedDates.start,sharedDates.end);if(!settings&&(await handleWishlistPlan(text)))return;
 if(!settings&&/^добавь (?:несколько )?мест[а]? с билетами[.!?]?$/i.test(text)){
  if(requiresVerifiedTickets(state)&&state.plan.length){
-  state.preferences.activities='Микс';
+  state.preferences.activities='Микс';state.freeOnly=false;
   state.interests=state.interests.filter(interest=>interest!=='free');
   await verifyDatedPlan();
   state.messages.push(tripPlanMessage(planText()+'\n\n'+planTimingNote()));
   return;
  }
- const changes=addTicketStops();
+ const onlyFree=state.freeOnly;state.freeOnly=false;
+ const changes=addTicketStops({walksOnly:state.avoidMuseums});
+ if(!changes.length)state.freeOnly=onlyFree;
  if(changes.length){
-  state.preferences.activities='Микс';
+  state.preferences.activities='Микс';state.freeOnly=false;
   state.interests=state.interests.filter(interest=>interest!=='free');
  }
  const reply=changes.length

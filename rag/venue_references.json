@@ -36,5 +36,33 @@
     ],
     "geo_url": "https://www.barcelonabusturistic.cat/es/can-culleretes",
     "geo_checked": "2026-12-17T05:38:36.887226+00:00"
+  },
+  {
+    "id": "V9901",
+    "kind": "venue",
+    "code": "lisbon",
+    "category": "cafe",
+    "name": "Casa do Jardim Gulbenkian by Comobå",
+    "address": "Fundação Calouste Gulbenkian, Lisboa",
+    "source_id": "casa-do-jardim-gulbenkian-by-comoba",
+    "url": "https://gulbenkian.pt/informacoes-uteis/restaurantes-cafetarias/casa-do-jardim-gulbenkian-by-comoba/",
+    "credit": "Официальный сайт Fundação Calouste Gulbenkian",
+    "checked": "2026-12-18",
+    "complex_id": "lisbon-7",
+    "cuisine": ""
+  },
+  {
+    "id": "V9902",
+    "kind": "venue",
+    "code": "lisbon",
+    "category": "restaurant",
+    "name": "A Mesa do CAM",
+    "address": "Fundação Calouste Gulbenkian, Lisboa",
+    "source_id": "a-mesa-do-cam",
+    "url": "https://gulbenkian.pt/informacoes-uteis/restaurantes-cafetarias/a-mesa-do-cam/",
+    "credit": "Официальный сайт Fundação Calouste Gulbenkian",
+    "checked": "2026-12-18",
+    "complex_id": "lisbon-7",
+    "cuisine": ""
   }
 ]

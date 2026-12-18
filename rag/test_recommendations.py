@@ -62,6 +62,16 @@ class RecommendationTests(unittest.TestCase):
         self.assertIn("V01", result["hits"])
         self.assertTrue(all(c["city"] == "barcelona" for c in result["places"]))
 
+    def test_gulbenkian_venues_without_coordinates(self):
+        messages = [{"role": "user", "content": "Где поесть рядом с музеем Галуста Гюльбенкяна в Лиссабоне?"}]
+        result = recommend(self.index, messages, now=NOW + timedelta(days=1))
+        cards = {card["id"]: card for card in result["places"]}
+        for key in ("V9901", "V9902"):
+            self.assertIn(key, cards)
+            self.assertIsNone(cards[key]["distance_m"])
+            self.assertTrue(cards[key]["official_url"].startswith("https://gulbenkian.pt/"))
+            self.assertEqual(cards[key]["visit"]["status"], "unknown")
+
     def test_expiry_temporary_closure_and_no_data(self):
         day = NOW.date()
         rule = RULES["vienna-3"]

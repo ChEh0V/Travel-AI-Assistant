@@ -27,12 +27,12 @@ function replacementOptions(state){
  const favorites=(state.wishlist??[]).filter(place=>place.city===state.city);
  const places=[...createPlan(state.city,3,'active',[]).flat(),...favorites];
  return [...new Map(places.map(place=>[place.id,place])).values()].filter(place=>
-  !used.has(place.id)&&(!requiresVerifiedTickets(state)||place.free));
+  !used.has(place.id)&&allowedStop(place,state)&&(!requiresVerifiedTickets(state)||place.free));
 }
 
 function datedPlanBase(state){
  const reserved=new Set(state.plan.flat().filter(place=>place.free).map(place=>place.id));
- const free=createPlan(state.city,3,'active',[]).flat().filter(place=>place.free&&!reserved.has(place.id));
+ const free=createPlan(state.city,3,'active',[]).flat().filter(place=>place.free&&allowedStop(place,state)&&!reserved.has(place.id));
  return state.plan.map(day=>day.flatMap(place=>{
   const next=place.free?place:free.shift();
   return next?[next]:[];
@@ -97,7 +97,7 @@ async function requestChat(messages,context,advice,endpoint='/api/chat',purpose)
  const history=messages.slice(-8).map(m=>({role:m.role,content:m.content.slice(0,3000)}));
  const trip_dates=endpoint==='/api/chat'&&context.dates?.start&&context.dates?.end ? context.dates : undefined;
  const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},
-   body:JSON.stringify({messages:history,city:context.city,advice,purpose,trip_dates}),signal:AbortSignal.timeout(105000)});
+   body:JSON.stringify({messages:history,city:context.city,advice,purpose,trip_dates,company:context.preferences?.company}),signal:AbortSignal.timeout(105000)});
  if(!response.ok)throw new Error('Ассистент недоступен');
  return response.json();
 }
@@ -185,6 +185,7 @@ async function getReply(messages,context){
  }
  const result={reply:'',action:null,city:null};
  if(/инстаграм|instagram/.test(q)){if(city||context.plan?.length){result.city=city||context.city;result.action='instagram';}else result.reply='Для какого города ищем инстаграмные места? Напишите направление — подберём уголки для вашей ленты.';}
+ else if(city&&city!==context.city&&/без музе/.test(q)){result.city=city;result.action='walks';}
  else if(city&&city!==context.city){result.city=city;result.action='city';result.reply='Переключаю поездку: '+DESTINATIONS[city].name+'. Подготовил маршрут с вашими пожеланиями.';}
  else if(/бесплат|эконом/.test(q)){result.action='free';result.reply='Добавил предпочтение бесплатных прогулок. Доступные места поставил в начало плана; закреплённые сохранил. ';}
  else if(/спокой|меньше ход|без спеш|поспокой/.test(q)){result.action='slow';result.reply='Сделал программу спокойнее: до двух мест в день. Закреплённые места остаются. ';}
@@ -195,3 +196,79 @@ async function getReply(messages,context){
  return new Promise(resolve=>setTimeout(()=>resolve(result),500));
 }
 if(typeof module!=='undefined')module.exports={DESTINATIONS,createPlan,replacementOptions,replacePlace,swapPlaces,getReply,requiresVerifiedTickets,datedPlanBase};
+
+function routeEdit(text,trip){
+ const q=text.trim().toLowerCase().replace(/ё/g,'е').replace(/[.!?]+$/,'');
+ const cities=Object.keys(DESTINATIONS).filter(k=>DESTINATIONS[k].keys.some(key=>q.includes(key)));
+ if(cities.length>1)return null;
+ const city=cities[0]||trip.city;
+ const length=q.match(/(?:на|за)\s*(\d+|один|одну|два|двое|три|четыре|пять)\s*(?:дн|ден|сут)/);
+ const extra=/^(?:а )?(?:теперь )?(?:добавь|добавьте|продли|увеличь)(?: поездку| маршрут)?(?: еще)?(?: на)?(?: один| 1)? день$/.test(q);
+ const days=extra?trip.days+1:length?({один:1,одну:1,два:2,двое:2,три:3,четыре:4,пять:5}[length[1]]||Number(length[1])):trip.days;
+ const slow=/спокойнее|поспокойней|без спешки|меньше ходить|неспешн|снизь темп|более спокойн/.test(q);
+ const walks=/без посещения музе|без музе|убери(?:те)? (?:все )?музе|исключи(?:те)? музе|замени музеи/.test(q);
+ const free=/все места бесплатн|все бесплатн|только бесплатн|без платн|бесплатный маршрут|бесплатным|убери платн/.test(q);
+ if(!trip.plan.length&&!(length&&cities.length))return null;
+ if(!extra&&!slow&&!walks&&!free&&!(length&&cities.length&&days>3))return null;
+ if(/^(?:где|почему|сколько|какие|что посмотреть)|кафе|ресторан|отел[ьи]/.test(q))return null;
+ return {city,days,walks,slow,free,extra};
+}
+function allowedStop(p,trip){
+ return !(trip.freeOnly&&!p.free)&&!(trip.avoidMuseums&&(p.type==='art'||/музе|галере|бельведер|лувр/i.test(p.name)));
+}
+function constrainedPlan(trip,previous,interests){
+ const all=createPlan(trip.city,3,'active',interests).flat().filter(p=>allowedStop(p,trip));
+ const pinned=Array.from({length:trip.days},(_,i)=>(previous[i]||[]).filter(p=>p.pinned));
+ const used=new Set(pinned.flat().map(p=>p.id));
+ const pool=all.filter(p=>!used.has(p.id));
+ const limit=trip.pace==='slow'?2:3;
+ return pinned.map((day,i)=>{
+  const left=trip.days-i;
+  const count=Math.max(0,Math.min(limit-day.length,Math.ceil(pool.length/left)));
+  return day.concat(pool.splice(0,count));
+ });
+}
+async function applyRouteEdit(edit,text){
+ const previous=state.city===edit.city?state.plan:[];
+ if(edit.days<1||edit.days>3)return 'Сейчас можно составить маршрут на один, два или три дня. Выберите длительность от 1 до 3 дней.';
+ if(previous.slice(edit.days).flat().some(p=>p.pinned))return 'В одном из убираемых дней есть закреплённые места. Сначала перенесите их или снимите закрепление.';
+ if(state.city!==edit.city){cancelForecast();state.packing.weather=null;state.city=edit.city;state.avoidMuseums=false;state.freeOnly=false;}
+ state.preferences=TravelTools.infer(text,state.preferences);
+ if(edit.slow)state.pace='slow';
+ if(edit.walks)state.avoidMuseums=true;
+ if(edit.free){state.freeOnly=true;state.preferences.activities='Бесплатное';}
+ let moved='';
+ if(edit.extra&&previous.length){
+  const pool=createPlan(state.city,3,'active',TravelTools.interests(state.preferences,state.interests)).flat();
+  const used=new Set(previous.flat().map(p=>p.id));
+  const next=pool.filter(p=>!used.has(p.id)&&allowedStop(p,state)&&(!requiresVerifiedTickets(state)||p.free)).slice(0,state.pace==='slow'?2:3);
+  const extended=extendDays(previous,next,state);
+  if(!extended)return 'Свободных мест с такими условиями больше нет. Чтобы добавить день, снимите закрепление с одной из остановок или измените пожелания.';
+  moved=extended.moved;
+  changeTripLength(edit.days);
+  state.plan=extended.plan;state.ticketCheck=null;
+ }else{
+  changeTripLength(edit.days);
+  rebuild(previous);
+ }
+ await verifyDatedPlan();
+ const conflict=state.plan.flat().filter(p=>!allowedStop(p,state));
+ const note=conflict.length?'\nСохранил закреплённые исключения: '+conflict.map(p=>p.name).join(', ')+'.':'';
+ const empty=state.plan.some(day=>!day.length)?'\nНа часть дней не хватило подходящих мест без повторов.':'';
+ return DESTINATIONS[state.city].name+' · '+state.days+' дн.\n\n'+planText()+moved+note+empty+'\n\n'+planTimingNote();
+}
+
+
+function extendDays(previous,next,trip){
+ const plan=previous.map(day=>day.slice());
+ if(next.length)return {plan:plan.concat([next]),moved:''};
+ // The catalogue is exhausted. Never move a booking or a pinned stop.
+ const choices=plan.map((day,i)=>({i,slot:day.findLastIndex(p=>p.free&&!p.pinned&&!p.booking&&allowedStop(p,trip))}))
+  .filter(c=>c.slot>=0&&plan[c.i].length>1)
+  .sort((a,b)=>plan[b.i].length-plan[a.i].length||b.i-a.i);
+ if(!choices.length)return null;
+ const {i,slot}=choices[0];
+ const [stop]=plan[i].splice(slot,1);
+ plan.push([stop]);
+ return {plan,moved:'\nНовых подходящих мест нет. Перенёс «'+stop.name+'» из дня '+(i+1)+' в день '+plan.length+'.'};
+}
